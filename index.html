@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caixa Blindado &amp; Lucro Real — Painel de Precificação Inteligente para o seu Celular</title>
-  <meta name="description" content="Descubra no celular o preço certo de cada produto ou serviço, enxergue sua margem de lucro real, evite prejuízos nos descontos e conte com o Consultor IA." />
+  <meta name="description" content="Descubra no celular o preço certo de cada produto ou serviço, calculado com os seus números. Enxergue sua margem real, saiba até onde pode dar desconto e receba um prompt pronto para pedir estratégias à sua IA." />
 
   <!-- Fontes Google: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,9 +23,9 @@
           },
           colors: {
             brand: {
-              dark: '#04100c',
-              surface: '#071913',
-              card: '#0b241c',
+              dark: '#05141c',
+              surface: '#081c22',
+              card: '#0b2730',
               emerald: '#10b981',
               neon: '#34d399',
               gold: '#f59e0b',
@@ -43,7 +43,7 @@
 
   <style>
     body {
-      background-color: #04100c;
+      background-color: #05141c;
       color: #f0fdf4;
       overflow-x: hidden;
     }
@@ -153,7 +153,7 @@
       border-radius: 50%;
       background: linear-gradient(135deg, #34d399, #fbbf24);
       cursor: pointer;
-      border: 2.5px solid #04100c;
+      border: 2.5px solid #05141c;
       box-shadow: 0 0 14px rgba(52, 211, 153, 0.8);
     }
 
@@ -163,20 +163,13 @@
       border-radius: 50%;
       background: linear-gradient(135deg, #34d399, #fbbf24);
       cursor: pointer;
-      border: 2.5px solid #04100c;
+      border: 2.5px solid #05141c;
       box-shadow: 0 0 14px rgba(52, 211, 153, 0.8);
     }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-400 selection:text-brand-dark">
 
-  <!-- =====================================================================
-       CONFIGURAÇÃO DO LINK DE CHECKOUT DA CAKTO
-       ===================================================================== -->
-  <script>
-    // Cole aqui o link do seu checkout da Cakto quando estiver pronto (ex: "https://pay.cakto.com.br/seu-codigo")
-    const DEFAULT_CAKTO_CHECKOUT_URL= "https://pay.cakto.com.br/343p6p4_1481509";
-  </script>
 
   <!-- 1. BARRA DE TOPO FIXA LIMPA -->
   <header class="fixed top-0 inset-x-0 z-40 bg-brand-dark/85 backdrop-blur-lg border-b border-emerald-500/15">
@@ -191,10 +184,10 @@
           </svg>
         </div>
         <div class="leading-tight">
-          <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white block">
+          <span class="font-display font-extrabold text-[13px] sm:text-base tracking-tight text-white block whitespace-nowrap">
             Caixa Blindado <span class="text-gradient-gold">&amp; Lucro Real</span>
           </span>
-          <span class="hidden sm:block text-[11px] text-emerald-300/75">Precificação Inteligente + Consultor IA</span>
+          <span class="hidden sm:block text-[11px] text-emerald-300/75">Precificação inteligente no celular</span>
         </div>
       </a>
 
@@ -207,26 +200,14 @@
         <a href="#faq" class="hover:text-emerald-300 transition-colors">Dúvidas</a>
       </nav>
 
-      <!-- CTA + Engrenagem discreta de configuração do checkout -->
+      <!-- CTA do topo -->
       <div class="flex items-center gap-2">
-        <button
-          type="button"
-          onclick="openCheckoutConfigModal()"
-          title="Configurar link de checkout da Cakto"
-          class="p-2.5 rounded-xl bg-brand-surface hover:bg-emerald-900/60 border border-emerald-500/25 text-emerald-300/75 hover:text-emerald-200 transition-colors"
-          aria-label="Configurar link de checkout da Cakto"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
 
         <a
           href="#oferta"
           class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-xs sm:text-sm shadow-neon transition-all active:scale-95"
         >
-          <span>Acessar — R$ 47</span>
+          <span class="whitespace-nowrap">Acessar — R$ 47</span>
         </a>
       </div>
     </div>
@@ -249,7 +230,7 @@
           <!-- Pill Superior -->
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-emerald-400/35 text-emerald-300 text-xs font-bold tracking-wide mb-6 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>O PAINEL DE PRECIFICAÇÃO INTELIGENTE PARA O SEU CELULAR</span>
+            <span class="text-center">PARA MEI, LOJISTAS, CONFEITEIRAS, BELEZA E PRESTADORES</span>
           </div>
 
           <!-- Headline Principal -->
@@ -259,10 +240,10 @@
 
           <!-- Subtítulo Didático -->
           <p class="text-base sm:text-lg text-emerald-100/85 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
-            Vender muito não significa ter lucro. Com o <strong class="text-white">Caixa Blindado &amp; Lucro Real</strong>, você descobre no celular o <strong class="text-emerald-300">preço exato</strong> para cobrar, protege seu caixa contra descontos perigosos e conta com um <strong class="text-amber-300">Consultor IA</strong> passo a passo.
+            Vender muito não significa ter lucro. Com o <strong class="text-white">Caixa Blindado &amp; Lucro Real</strong>, você descobre no celular o <strong class="text-emerald-300">preço certo para cobrar, calculado com os seus números</strong>, enxerga sua margem real, sabe até onde pode dar desconto sem perder dinheiro e ainda recebe um <strong class="text-amber-300">prompt pronto para pedir estratégias à sua IA</strong> (ChatGPT ou Gemini).
           </p>
 
-          <!-- Badges Animados: Preço Ideal • Margem Real • Consultor IA -->
+          <!-- Badges Animados: Preço Ideal • Margem Real • Prompt para IA -->
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mb-8">
             <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-surface/95 border border-emerald-400/30 text-xs font-bold text-white">
               <span class="text-emerald-400 anim-shield inline-flex">🎯</span>
@@ -277,8 +258,8 @@
               <span>MARGEM REAL</span>
             </div>
             <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-surface/95 border border-amber-400/35 text-xs font-bold text-white">
-              <span class="text-amber-300 anim-bolt inline-flex">🛡️</span>
-              <span>CONSULTOR IA</span>
+              <span class="text-amber-300 anim-bolt inline-flex">✦</span>
+              <span>PROMPT PARA IA</span>
             </div>
           </div>
 
@@ -288,8 +269,8 @@
               href="#oferta"
               class="anim-cta-glow inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-base sm:text-lg tracking-tight transition-all active:scale-[0.98]"
             >
-              <span>Quero Blindar Meu Caixa Agora — R$ 47</span>
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <span class="whitespace-nowrap">Quero Blindar Meu Caixa — R$ 47</span>
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
@@ -299,7 +280,7 @@
           <!-- Garantia / Pagamento Único -->
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-emerald-200/80">
             <span class="flex items-center gap-1.5"><strong class="text-amber-300">✓</strong> Pagamento único (sem mensalidade)</span>
-            <span class="flex items-center gap-1.5"><strong class="text-emerald-400">✓</strong> Acesso vitalício no celular</span>
+            <span class="flex items-center gap-1.5"><strong class="text-emerald-400">✓</strong> Acesso pelo celular, sem baixar app</span>
             <span class="flex items-center gap-1.5"><strong class="text-emerald-400">✓</strong> Garantia de 7 dias</span>
           </div>
         </div>
@@ -377,11 +358,11 @@
                   <button type="button" onclick="switchPhoneTab('custos')" id="tab-btn-custos" class="py-1.5 px-1 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
                     CUSTOS FIXOS
                   </button>
-                  <button type="button" onclick="switchPhoneTab('desconto')" id="tab-btn-desconto" class="py-1.5 px-1 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
-                    DESCONTO
+                  <button type="button" onclick="switchPhoneTab('valor')" id="tab-btn-valor" class="py-1.5 px-1 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
+                    AGREGAR VALOR
                   </button>
                   <button type="button" onclick="switchPhoneTab('ia')" id="tab-btn-ia" class="py-1.5 px-1 rounded-lg text-emerald-700 hover:bg-emerald-50 transition-colors">
-                    CONSULTOR IA
+                    PROMPT IA
                   </button>
                 </div>
 
@@ -412,35 +393,34 @@
                     <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
                       <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
                         <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="5"></circle>
-                        <circle cx="18" cy="18" r="14" fill="none" stroke="#0f766e" stroke-width="5" stroke-dasharray="44 100"></circle>
-                        <circle cx="18" cy="18" r="14" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="23 100" stroke-dashoffset="-44"></circle>
-                        <circle cx="18" cy="18" r="14" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="33 100" stroke-dashoffset="-67"></circle>
+                        <circle cx="18" cy="18" r="14" fill="none" stroke="#0f766e" stroke-width="5" stroke-dasharray="62 100"></circle>
+                                                <circle cx="18" cy="18" r="14" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="38 100" stroke-dashoffset="-62"></circle>
                       </svg>
                       <span class="absolute text-[9px] font-extrabold text-slate-700">100%</span>
                     </div>
                     <div class="flex-1 space-y-1 text-[10px]">
                       <div class="flex justify-between">
-                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-teal-700"></span>Breakdown</span>
+                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Composição do preço</span>
                         <span class="font-bold text-slate-800">R$ 43,50</span>
                       </div>
                       <div class="flex justify-between">
-                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Custos Fixos</span>
+                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-teal-700"></span>Custos e taxas (61,8%)</span>
                         <span class="font-bold text-slate-800">R$ 26,90</span>
                       </div>
                       <div class="flex justify-between">
-                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-green-500"></span>Margem Real</span>
+                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-green-500"></span>Lucro líquido (38,2%)</span>
                         <span class="font-bold text-emerald-700">R$ 16,60</span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Guia de Desconto Seguro -->
+                  <!-- Desconto máximo seguro -->
                   <div class="p-2.5 rounded-xl bg-emerald-50/95 border border-emerald-200 flex items-start gap-2">
                     <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">🔒</span>
                     <div>
-                      <p class="text-[10px] font-extrabold text-emerald-950 uppercase">Guia de Desconto Seguro</p>
+                      <p class="text-[10px] font-extrabold text-emerald-950 uppercase">Desconto máximo seguro</p>
                       <p class="text-[10px] text-emerald-800 leading-snug">
-                        Calcule descontos com segurança para garantir sua margem ideal de lucro.
+                        Saiba até onde pode baixar o preço sem cair abaixo do seu preço mínimo.
                       </p>
                     </div>
                   </div>
@@ -525,7 +505,7 @@
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-amber-300 font-bold mt-0.5">✓</span>
-              <span>Conta com o <strong>Consultor IA</strong> para tirar dúvidas e aumentar o lucro por venda.</span>
+              <span>Gera um <strong>prompt pronto</strong> para pedir estratégias de combo e reajuste à sua IA (ChatGPT ou Gemini).</span>
             </li>
           </ul>
         </div>
@@ -555,6 +535,42 @@
           <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
             Vender R$ 10.000 no mês não significa que você ganhou R$ 10.000. Lucro real é apenas o que sobra limpo depois de pagar tudo.
           </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 reveal">
+        <a href="#oferta" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-base shadow-neon transition-all active:scale-[0.98]">
+          <span class="whitespace-nowrap">Quero precificar com clareza — R$ 47</span>
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+        <p class="text-xs text-emerald-200/70 mt-2.5">Pagamento único • Sem mensalidade • Garantia de 7 dias</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É / PARA QUEM NÃO É -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Para quem é <span class="text-gradient-emerald">(e para quem não é)</span></h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 reveal">
+        <div class="p-6 sm:p-7 rounded-3xl bg-emerald-950/45 border border-emerald-400/45">
+          <h3 class="font-display font-bold text-lg text-white mb-4">É para você se...</h3>
+          <ul class="space-y-3 text-sm text-emerald-50">
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Você é <strong>MEI, lojista, confeiteira, profissional da beleza, artesã(o), revendedor ou prestador de serviço</strong> e coloca preço no achismo ou copiando o concorrente.</span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Vende pelo WhatsApp, Instagram, iFood ou na loja e vive dando desconto sem saber se sobrou lucro.</span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Quer saber, em segundos e pelo celular, o preço mínimo, o ideal e o premium de cada produto ou serviço.</span></li>
+            <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Não tem paciência (nem tempo) para planilha complicada.</span></li>
+          </ul>
+        </div>
+        <div class="p-6 sm:p-7 rounded-3xl bg-brand-surface border border-emerald-500/20">
+          <h3 class="font-display font-bold text-lg text-white mb-4">Não é para você se...</h3>
+          <ul class="space-y-3 text-sm text-emerald-100/80">
+            <li class="flex gap-2.5"><span class="text-red-400 font-bold">✕</span><span>Você procura um sistema completo de gestão, estoque ou emissão de nota fiscal — o Caixa Blindado é focado em <strong>precificação e lucro</strong>.</span></li>
+            <li class="flex gap-2.5"><span class="text-red-400 font-bold">✕</span><span>Espera uma IA conversando dentro do painel: aqui você recebe o <strong>prompt pronto</strong> para usar na sua IA (ChatGPT ou Gemini).</span></li>
+            <li class="flex gap-2.5"><span class="text-red-400 font-bold">✕</span><span>Quer promessa de lucro garantido. A ferramenta calcula com os seus números; quem vende e gere o negócio é você.</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -598,7 +614,7 @@
             Veja na hora o Preço Ideal e o Mínimo
           </h3>
           <p class="text-sm text-emerald-100/75 leading-relaxed">
-            O painel calcula instantaneamente quanto cobrar para lucrar bem e qual é o valor mínimo que você pode aceitar sem tomar prejuízo.
+            O painel calcula na hora o preço ideal, o mínimo que você pode aceitar sem prejuízo e um preço premium para testar — com diagnóstico de margem em semáforo.
           </p>
         </div>
 
@@ -608,10 +624,10 @@
             3
           </div>
           <h3 class="font-display font-bold text-lg text-white mb-2">
-            Tire dúvidas com o Consultor IA e aplique descontos sem prejuízo
+            Negocie com segurança e peça estratégias à sua IA
           </h3>
           <p class="text-sm text-emerald-100/75 leading-relaxed">
-            Consulte a IA para montar combos e estratégias e use o Guia de Desconto Seguro para negociar com confiança.
+            Veja o desconto máximo seguro, sugestões de Pix e combo — e copie o prompt pronto para pedir estratégias de reajuste e negociação ao ChatGPT ou Gemini.
           </p>
         </div>
       </div>
@@ -712,6 +728,40 @@
     </div>
   </section>
 
+  <!-- EXEMPLOS DO QUE O PAINEL MOSTRA -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">Exemplos reais de cálculo</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-3">Veja o tipo de resposta que o painel te dá</h2>
+        <p class="text-sm sm:text-base text-emerald-100/80">Exemplos calculados pela própria ferramenta a partir de custos informados. Com os seus números, o resultado é o do seu negócio.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 reveal">
+        <div class="p-6 rounded-3xl bg-brand-surface border border-amber-400/30">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">Confeitaria</p>
+          <p class="text-sm text-emerald-100/80 mb-4">Bolo vendido hoje a <strong class="text-white">R$ 48,00</strong></p>
+          <p class="text-xs text-emerald-200/70">Preço ideal calculado</p>
+          <p class="font-display font-extrabold text-3xl text-gradient-gold mb-3">R$ 55,41</p>
+          <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">Vendendo abaixo do ideal: a margem fica apertada e qualquer desconto come o lucro. O painel mostra quanto reajustar.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-brand-surface border border-emerald-400/35">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-2">Prestador de serviço</p>
+          <p class="text-sm text-emerald-100/80 mb-4">Serviço cobrado hoje a <strong class="text-white">R$ 110,00</strong></p>
+          <p class="text-xs text-emerald-200/70">Preço ideal calculado</p>
+          <p class="font-display font-extrabold text-3xl text-gradient-emerald mb-3">R$ 103,98</p>
+          <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">Preço acima do ideal, com margem saudável: existe espaço para negociar ou montar combo sem perder dinheiro.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-brand-surface border border-amber-400/30">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">Artesanato</p>
+          <p class="text-sm text-emerald-100/80 mb-4">Peça vendida hoje a <strong class="text-white">R$ 65,00</strong></p>
+          <p class="text-xs text-emerald-200/70">Preço ideal calculado</p>
+          <p class="font-display font-extrabold text-3xl text-gradient-gold mb-3">R$ 80,69</p>
+          <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">O tempo de produção e os custos fixos não estavam no preço. O painel embute tudo e mostra o valor justo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. TUDO O QUE VOCÊ RECEBE NO KIT COMPLETO (4 CARDS + DESTAQUE APP NO CELULAR) -->
   <section id="kit" class="py-16 sm:py-24">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -723,7 +773,7 @@
           Tudo o que você recebe ao garantir seu acesso hoje
         </h2>
         <p class="text-sm sm:text-base text-emerald-100/80">
-          Quatro ferramentas integradas em um só painel para blindar suas vendas todos os dias:
+          Quatro abas em um só painel — Calcular, Custos Fixos, Agregar Valor e Prompt para IA — para blindar suas vendas todos os dias:
         </p>
       </div>
 
@@ -741,7 +791,7 @@
             1. Painel Mobile Inteligente
           </h3>
           <p class="text-sm text-emerald-100/80 leading-relaxed">
-            Interface limpa, rápida e feita para o dedo no celular. Calcule seu <strong>Preço Ideal</strong> e seu <strong>Preço Mínimo</strong> em segundos onde você estiver.
+            Interface limpa, rápida e feita para o dedo no celular. Calcule <strong>preço mínimo, ideal e premium</strong> em segundos, compare com o preço que você cobra hoje, salve no histórico, exporte em CSV e envie o resumo pelo WhatsApp.
           </p>
         </div>
 
@@ -754,14 +804,14 @@
             <span class="w-2 h-7 bg-amber-400 rounded-xs bar-4"></span>
           </div>
           <h3 class="font-display font-extrabold text-xl text-white mb-2">
-            2. Diagnóstico de Lucro Saudável
+            2. Diagnóstico de Margem (Semáforo)
           </h3>
           <p class="text-sm text-emerald-100/80 leading-relaxed">
-            Enxergue um raio-X visual com gráfico mostrando quanto vai para custos fixos, quanto vai para despesas e quanto é <strong>lucro líquido real</strong>.
+            Um semáforo mostra na hora se sua margem está saudável, apertada ou no prejuízo — e a barra de composição do preço revela quanto vai para custos, taxas e quanto é <strong>lucro líquido real</strong>.
           </p>
         </div>
 
-        <!-- Card 3: Guia de Desconto Seguro -->
+        <!-- Card 3: Desconto máximo seguro -->
         <div class="p-6 sm:p-7 rounded-3xl bg-brand-surface border border-amber-400/25 hover:border-amber-400/55 transition-all">
           <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center mb-5 anim-shield">
             <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -770,14 +820,14 @@
             </svg>
           </div>
           <h3 class="font-display font-extrabold text-xl text-white mb-2">
-            3. Guia de Desconto Seguro
+            3. Desconto Seguro + Agregar Valor
           </h3>
           <p class="text-sm text-emerald-100/80 leading-relaxed">
-            Nunca mais dê desconto no susto. Simule promoções antes de anunciar e saiba o percentual exato que mantém a saúde do seu caixa.
+            Nunca mais dê desconto no susto: o painel mostra o <strong>desconto máximo seguro</strong> e sugere preço no Pix e combos que aumentam o ticket sem destruir a margem.
           </p>
         </div>
 
-        <!-- Card 4: Consultor IA 24h -->
+        <!-- Card 4: Prompt para IA -->
         <div class="p-6 sm:p-7 rounded-3xl bg-brand-surface border border-amber-400/25 hover:border-amber-400/55 transition-all">
           <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center mb-5 anim-bolt">
             <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -787,10 +837,10 @@
             </svg>
           </div>
           <h3 class="font-display font-extrabold text-xl text-white mb-2">
-            4. Consultor IA 24h
+            4. Prompt Pronto para a Sua IA
           </h3>
           <p class="text-sm text-emerald-100/80 leading-relaxed">
-            Um assistente inteligente disponível 24 horas para ajudar você a precificar novos itens, montar combos lucrativos e tomar decisões melhores.
+            A aba <strong>Prompt para IA</strong> monta, com os seus números, um comando pronto para você colar no <strong>ChatGPT ou Gemini</strong> e receber estratégias de combo, reajuste e negociação. Você usa a IA que já conhece, sem pagar outra assinatura.
           </p>
         </div>
       </div>
@@ -805,9 +855,30 @@
             Funciona direto no navegador do celular e vira um App na sua tela inicial!
           </h4>
           <p class="text-sm text-emerald-100/80 leading-relaxed">
-            Você não precisa baixar aplicativos pesados na Play Store ou App Store. Basta abrir o link no <strong>Android (Chrome)</strong> ou no <strong>iPhone (Safari)</strong> e tocar em <em>"Adicionar à tela inicial"</em> — ele cria um ícone próprio e abre instantaneamente <strong>sem ocupar memória</strong> do seu aparelho.
+            Você não precisa baixar aplicativos pesados na Play Store ou App Store. Basta abrir o link de acesso no <strong>Android (Chrome)</strong> ou no <strong>iPhone (Safari)</strong> e, se quiser, tocar em <em>"Adicionar à tela inicial"</em> para criar um ícone próprio, sem ocupar memória do aparelho. Precisa de internet para abrir; seus dados ficam salvos no próprio aparelho.
           </p>
         </div>
+      </div>
+
+      <!-- Bônus reais -->
+      <div class="grid sm:grid-cols-2 gap-6 mt-6 reveal">
+        <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-500/15 to-brand-surface border border-amber-400/40">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">Bônus 1 • Incluso hoje</p>
+          <h3 class="font-display font-extrabold text-lg text-white mb-2">Checklist de Custos Fixos</h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">A lista completa, por categoria, de tudo que costuma ficar fora do preço — aluguel, energia, MEI, taxas, embalagem, deslocamento e mais — com tabela para preencher e lançar direto na aba Custos Fixos.</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-500/15 to-brand-surface border border-amber-400/40">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">Bônus 2 • Incluso hoje</p>
+          <h3 class="font-display font-extrabold text-lg text-white mb-2">Scripts Anti-Desconto para WhatsApp</h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">Respostas prontas para copiar e colar quando o cliente pede desconto: como segurar o preço, oferecer Pix, montar combo e dizer "não" sem perder a venda — sempre sabendo o seu preço mínimo.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 reveal">
+        <a href="#oferta" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-base shadow-neon transition-all active:scale-[0.98]">
+          <span class="whitespace-nowrap">Quero o painel + os 2 bônus — R$ 47</span>
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -820,54 +891,40 @@
 
     <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 reveal">
       <div class="offer-border rounded-3xl shadow-[0_32px_95px_rgba(0,0,0,0.9)]">
-        <div class="rounded-[calc(1.5rem-1.5px)] bg-gradient-to-b from-[#082219] to-[#04100c] p-6 sm:p-11 text-center">
+        <div class="rounded-[calc(1.5rem-1.5px)] bg-gradient-to-b from-[#0a2a33] to-[#05141c] p-6 sm:p-11 text-center">
           <!-- Pill de Oferta -->
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-5">
-            <span>🛡️ Acesso Vitalício • Sem Mensalidades</span>
+            <span>Oferta de lançamento • Pagamento único</span>
           </div>
 
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-3">
-            Comece agora a proteger cada centavo do seu lucro
+            Comece agora a precificar com lucro de verdade
           </h2>
           <p class="text-sm sm:text-base text-emerald-100/80 max-w-xl mx-auto mb-7">
-            Leve o <strong class="text-white">Caixa Blindado &amp; Lucro Real</strong> completo para o seu celular por um valor simbólico de pagamento único.
+            Leve o <strong class="text-white">Caixa Blindado &amp; Lucro Real</strong> completo para o seu celular, com os dois bônus, por um pagamento único — sem mensalidade.
           </p>
 
-          <!-- Checklist da Oferta -->
+          <!-- Empilhamento de valor -->
           <div class="max-w-md mx-auto text-left space-y-2.5 mb-8 bg-brand-dark/75 p-5 rounded-2xl border border-emerald-500/20 text-sm">
-            <div class="flex items-center gap-2.5 text-emerald-50">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span>Painel Mobile Inteligente (Android &amp; iPhone)</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-emerald-50">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span>Cálculo de Preço Ideal, Preço Mínimo e Custos Fixos</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-emerald-50">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span>Diagnóstico de Lucro Saudável + Guia de Desconto Seguro</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-emerald-50">
-              <span class="text-amber-300 font-bold">✓</span>
-              <span><strong>Consultor IA 24h</strong> integrado no painel</span>
-            </div>
-            <div class="flex items-center gap-2.5 text-emerald-50">
-              <span class="text-emerald-400 font-bold">✓</span>
-              <span><strong>Pagamento Único de R$ 47,00</strong> — acesso vitalício</span>
-            </div>
+            <div class="flex items-center justify-between gap-3 text-emerald-50"><span><span class="text-emerald-400 font-bold">✓</span> Painel Caixa Blindado completo (4 abas)</span><span class="text-emerald-200/70 whitespace-nowrap">R$ 47</span></div>
+            <div class="flex items-center justify-between gap-3 text-emerald-50"><span><span class="text-emerald-400 font-bold">✓</span> Diagnóstico de margem + desconto máximo seguro</span><span class="text-emerald-200/70 whitespace-nowrap">R$ 17</span></div>
+            <div class="flex items-center justify-between gap-3 text-emerald-50"><span><span class="text-amber-300 font-bold">✓</span> Prompt pronto de estratégias para a sua IA</span><span class="text-emerald-200/70 whitespace-nowrap">R$ 9</span></div>
+            <div class="flex items-center justify-between gap-3 text-emerald-50"><span><span class="text-amber-300 font-bold">✓</span> <strong>Bônus 1:</strong> Checklist de Custos Fixos</span><span class="text-emerald-200/70 whitespace-nowrap">R$ 12</span></div>
+            <div class="flex items-center justify-between gap-3 text-emerald-50"><span><span class="text-amber-300 font-bold">✓</span> <strong>Bônus 2:</strong> Scripts Anti-Desconto p/ WhatsApp</span><span class="text-emerald-200/70 whitespace-nowrap">R$ 12</span></div>
+            <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-emerald-500/20 text-white font-bold"><span>Valor total do kit</span><span class="whitespace-nowrap">R$ 97</span></div>
           </div>
 
           <!-- Ancoragem de Preço -->
           <div class="mb-7">
             <p class="text-sm sm:text-base text-emerald-200/75">
-              De <span class="line-through text-red-400 font-semibold">R$ 97,00</span> por apenas:
+              Na oferta de lançamento, de <span class="line-through text-red-400 font-semibold">R$ 97,00</span> por apenas:
             </p>
             <div class="flex items-baseline justify-center gap-1.5 my-1">
               <span class="font-display font-bold text-2xl sm:text-3xl text-emerald-300">R$</span>
               <span class="font-display font-extrabold text-5xl sm:text-7xl text-gradient-gold tracking-tight">47,00</span>
             </div>
             <p class="text-xs sm:text-sm font-bold text-emerald-300">
-              Pagamento Único • Sem assinatura ou taxas escondidas
+              Pagamento único • Sem mensalidade
             </p>
           </div>
 
@@ -892,17 +949,6 @@
             <span class="px-2.5 py-1 rounded-lg bg-brand-dark border border-emerald-500/20"> Pay</span>
           </div>
 
-          <!-- Link discreto para o produtor configurar o checkout -->
-          <div class="mt-3">
-            <button
-              type="button"
-              onclick="openCheckoutConfigModal()"
-              id="checkout-status-badge"
-              class="inline-flex items-center gap-1.5 text-[11px] text-emerald-300/60 hover:text-emerald-200 underline decoration-dotted transition-colors"
-            >
-              ⚙️ Configurar link do checkout Cakto
-            </button>
-          </div>
 
           <!-- Selo de Garantia Incondicional de 7 Dias -->
           <div class="mt-8 pt-6 border-t border-emerald-500/20 flex flex-col sm:flex-row items-center gap-4 text-left bg-brand-dark/65 p-4 sm:p-5 rounded-2xl border border-amber-400/25">
@@ -915,10 +961,23 @@
                 Garantia Incondicional de 7 Dias — Risco Zero para Você
               </p>
               <p class="text-xs text-emerald-100/75 leading-relaxed mt-1">
-                Entre, teste os cálculos no seu celular e converse com o Consultor IA. Se dentro de 7 dias você sentir que não ajudou o seu negócio, basta solicitar o reembolso pela Cakto e devolvemos 100% do seu dinheiro.
+                Entre, teste os cálculos com os seus números, gere seu primeiro prompt para IA e use os bônus. Se dentro de 7 dias você sentir que não ajudou o seu negócio, basta solicitar o reembolso pela Cakto e devolvemos 100% do seu dinheiro — sem perguntas.
               </p>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOR -->
+  <section class="py-14 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 reveal">
+      <div class="p-6 sm:p-8 rounded-3xl bg-brand-surface border border-emerald-500/25 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-brand-dark font-display font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-neon">AC</div>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-1">Criado por Alex Coelho</p>
+          <p class="text-sm sm:text-base text-emerald-100/85 leading-relaxed">Sou o Alex Coelho e criei o Caixa Blindado para resolver um problema que vejo em todo pequeno negócio: preço colocado no achismo, desconto dado no susto e o lucro sumindo sem a pessoa perceber. A ferramenta faz a conta completa — custos, taxas, margem e desconto seguro — direto no celular, sem planilha e sem complicação. Se precisar de ajuda, o suporte é comigo pelo WhatsApp.</p>
         </div>
       </div>
     </div>
@@ -937,58 +996,103 @@
       </div>
 
       <div class="space-y-3 reveal" id="faq-container">
-        <!-- Pergunta 1 -->
         <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
-            <span>Preciso baixar na loja de aplicativos?</span>
+            <span>Preciso baixar aplicativo na loja?</span>
             <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
           </button>
           <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
-            Não precisa baixar nada pesado na loja de aplicativos. O <strong>Caixa Blindado &amp; Lucro Real</strong> funciona direto no navegador do seu celular e, com dois toques em <em>"Adicionar à tela inicial"</em>, ele fica salvo na sua tela com ícone próprio como um app leve, sem gastar espaço do seu celular.
+            Não. O Caixa Blindado abre direto no navegador do celular pelo link de acesso que você recebe após a compra. Se quiser, toque em <em>"Adicionar à tela inicial"</em> e ele ganha um ícone próprio, como um app leve, sem ocupar memória.
           </div>
         </div>
-
-        <!-- Pergunta 2 -->
         <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
             <span>Funciona em Android e iPhone?</span>
             <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
           </button>
           <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
-            Sim! Funciona perfeitamente tanto em celulares <strong>Android</strong> (pelo Google Chrome) quanto em <strong>iPhone / iOS</strong> (pelo Safari), além de também abrir normalmente em tablets e computadores.
+            Sim. Funciona em Android (Chrome), iPhone (Safari), tablet e computador — é só abrir o link de acesso no navegador.
           </div>
         </div>
-
-        <!-- Pergunta 3 -->
         <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
-            <span>Serve para serviços ou só produtos?</span>
+            <span>Serve para produtos ou só para serviços?</span>
             <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
           </button>
           <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
-            Serve para <strong>ambos</strong>! Seja você prestador de serviço, autônomo, técnico, profissional da beleza, confeiteiro(a), lojista ou revendedor, você informa seus custos e despesas e o painel calcula o preço certo, a margem real e o desconto seguro para qualquer atividade.
+            Para os dois: confeitaria, beleza, artesanato, revenda, loja, MEI e prestadores de serviço. Você informa custos, despesas e a margem que quer, e o painel calcula preço mínimo, ideal e premium.
           </div>
         </div>
-
-        <!-- Pergunta 4 -->
         <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
             <span>O pagamento é mensal?</span>
             <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
           </button>
           <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
-            Não! Você paga <strong>apenas R$ 47,00 uma única vez</strong> e garante <strong>acesso vitalício</strong> ao painel. Não existe assinatura nem cobrança mensal recorrente.
+            Não. É <strong>pagamento único de R$ 47,00</strong>, sem mensalidade e sem assinatura. Você paga uma vez e usa o painel pelo link de acesso.
           </div>
         </div>
-
-        <!-- Pergunta 5 -->
         <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
           <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
-            <span>Como recebo o acesso após pagar?</span>
+            <span>Como recebo o acesso depois de pagar?</span>
             <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
           </button>
           <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
-            Assim que o pagamento for confirmado pela Cakto (no <strong>Pix</strong> a aprovação leva poucos segundos), o acesso é liberado automaticamente na área de membros da Cakto e enviado para o seu e-mail cadastrado, com o link direto do painel e o passo a passo para salvar na tela inicial do celular.
+            Assim que a Cakto confirma o pagamento (no Pix, em poucos minutos), você recebe um e-mail com o link de acesso ao painel e aos bônus. Guarde esse e-mail: é por ele que você volta ao painel quando quiser.
+          </div>
+        </div>
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Funciona sem internet?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Para abrir o painel, precisa de internet, como qualquer página. Depois de aberto, os cálculos acontecem no próprio aparelho e seus dados ficam salvos nele.
+          </div>
+        </div>
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>E se eu trocar de celular?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Seus dados ficam salvos no navegador do aparelho, não vão para a nuvem. Antes de trocar, exporte seu histórico em CSV dentro do painel para guardar o backup. No aparelho novo, é só abrir o mesmo link de acesso do seu e-mail e cadastrar seus custos de novo com a ajuda do Checklist de Custos Fixos.
+          </div>
+        </div>
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Meus dados ficam onde? É privado?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Ficam só no seu aparelho. A ferramenta não coleta, não envia e não vende seus números — custos, preços e histórico são seus. O resumo para WhatsApp e a exportação em CSV só acontecem quando você toca nesses botões.
+          </div>
+        </div>
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Como funciona a parte de IA?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            A aba <strong>Prompt para IA</strong> monta, com os seus números, um comando pronto para você copiar e colar no <strong>ChatGPT ou Gemini</strong> (a conta gratuita já serve). A IA responde com estratégias de combo, reajuste e negociação. Não é uma IA dentro do painel — é o prompt certo, já preenchido com os seus dados, para você não precisar pensar no que perguntar.
+          </div>
+        </div>
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Tem suporte se eu travar?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Tem. O suporte é pelo WhatsApp <strong>+55 62 99447-2427</strong>, direto com o Alex. Chama lá se tiver dúvida na hora de cadastrar seus custos ou interpretar o diagnóstico.
+          </div>
+        </div>
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Como peço reembolso?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Você tem <strong>7 dias de garantia incondicional</strong>. Se não gostar por qualquer motivo, solicite o reembolso pela Cakto dentro do prazo e devolvemos 100% do valor, sem perguntas.
           </div>
         </div>
       </div>
@@ -1013,71 +1117,57 @@
 
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-emerald-200/80">
           <a href="https://wa.me/5562994472427" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors">
-            <span>💬 Suporte WhatsApp: +55 62 99447-2427</span>
+            <span>Suporte WhatsApp: +55 62 99447-2427</span>
           </a>
           <span>•</span>
-          <span>🔒 Compra 100% Segura via Cakto</span>
+          <span>Compra processada pela Cakto</span>
         </div>
       </div>
 
-      <div class="pt-6 text-[11px] text-emerald-200/55 leading-relaxed space-y-1.5">
+      <div class="pt-6 space-y-3 text-left">
+        <details class="rounded-2xl bg-brand-surface border border-emerald-500/20 px-5 py-4">
+          <summary class="font-display font-bold text-sm text-white cursor-pointer">Termos de Uso</summary>
+          <div class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed mt-3 space-y-2">
+            <p>O Caixa Blindado &amp; Lucro Real é uma ferramenta digital de precificação, acessada pelo navegador por meio de um link enviado por e-mail após a confirmação do pagamento pela Cakto. O pagamento é único, sem mensalidade.</p>
+            <p>A ferramenta calcula preços, margens e descontos a partir dos valores informados pelo usuário. Ela não garante lucro, vendas ou resultados financeiros: os resultados dependem dos números cadastrados e da gestão de cada negócio.</p>
+            <p>Você tem 7 dias corridos, a partir da compra, para solicitar o reembolso integral pela Cakto, sem precisar justificar. O acesso é pessoal e intransferível; não compartilhe seu link de acesso publicamente.</p>
+            <p>Suporte pelo WhatsApp +55 62 99447-2427.</p>
+          </div>
+        </details>
+        <details class="rounded-2xl bg-brand-surface border border-emerald-500/20 px-5 py-4">
+          <summary class="font-display font-bold text-sm text-white cursor-pointer">Política de Privacidade</summary>
+          <div class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed mt-3 space-y-2">
+            <p>Os dados que você cadastra na ferramenta (custos, preços e histórico) ficam salvos apenas no navegador do seu aparelho. A ferramenta não coleta, não envia para servidores e não compartilha esses dados.</p>
+            <p>A compra é processada pela Cakto, que trata seus dados de pagamento conforme a política dela. Recebemos apenas as informações necessárias para liberar seu acesso e prestar suporte.</p>
+            <p>Se você usar a aba Prompt para IA, o texto copiado será colado por você no serviço de IA que escolher (como ChatGPT ou Gemini), sujeito às regras desse serviço. Confira o conteúdo antes de colar.</p>
+            <p>Dúvidas sobre privacidade: WhatsApp +55 62 99447-2427.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="pt-6 pb-20 lg:pb-0 text-[11px] text-emerald-200/55 leading-relaxed space-y-1.5">
         <p>© 2026 Caixa Blindado &amp; Lucro Real — Desenvolvido por Alex Coelho. Todos os direitos reservados.</p>
         <p>Aviso: Esta ferramenta auxilia na formação de preços, organização de custos e simulação de margens de lucro. Os resultados financeiros dependem dos valores informados e da gestão de cada negócio.</p>
       </div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       MODAL DE CONFIGURAÇÃO DO CHECKOUT CAKTO (SEM USAR ALERT/PROMPT)
-       ===================================================================== -->
-  <div id="checkout-config-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-3xl bg-brand-surface border border-emerald-400/40 p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display font-bold text-lg text-white">
-          Configurar Link de Checkout Cakto
-        </h3>
-        <button type="button" onclick="closeCheckoutConfigModal()" class="p-1.5 rounded-lg text-emerald-300 hover:bg-emerald-900/50">
-          ✕
-        </button>
+  <!-- BARRA DE COMPRA FIXA (MOBILE) -->
+  <div id="sticky-cta" class="fixed bottom-0 inset-x-0 z-40 lg:hidden translate-y-full transition-transform duration-300 bg-brand-dark/92 backdrop-blur-lg border-t border-emerald-500/25 px-4 py-3">
+    <div class="flex items-center justify-between gap-3">
+      <div class="leading-tight">
+        <p class="text-[11px] text-emerald-200/70 line-through">R$ 97,00</p>
+        <p class="font-display font-extrabold text-lg text-white">R$ 47,00 <span class="text-[11px] font-semibold text-emerald-300">pagamento único</span></p>
       </div>
-
-      <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed mb-4">
-        Cole abaixo o link de checkout do seu produto na Cakto (ex.: <code class="text-amber-300">https://pay.cakto.com.br/...</code>). Assim, todos os botões de compra levarão o cliente direto para o seu pagamento.
-      </p>
-
-      <label for="cakto-url-input" class="block text-xs font-semibold text-emerald-200 mb-1.5">
-        Link de Checkout da Cakto:
-      </label>
-      <input
-        type="url"
-        id="cakto-url-input"
-        placeholder="https://pay.cakto.com.br/seu-codigo"
-        class="w-full px-3.5 py-3 rounded-xl bg-brand-dark border border-emerald-500/35 text-sm text-white placeholder-emerald-500/50 focus:outline-none focus:border-emerald-400 mb-3"
-      />
-
-      <div id="modal-feedback" class="hidden text-xs rounded-xl px-3 py-2 mb-3"></div>
-
-      <div class="flex flex-col sm:flex-row gap-2.5 justify-end">
-        <button
-          type="button"
-          onclick="closeCheckoutConfigModal()"
-          class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-emerald-950 text-emerald-200 text-xs font-semibold border border-emerald-500/25"
-        >
-          Fechar
-        </button>
-        <button
-          type="button"
-          onclick="saveCheckoutUrl()"
-          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-brand-dark font-display font-bold text-xs shadow-neon"
-        >
-          Salvar Link
-        </button>
-      </div>
+      <a href="https://pay.cakto.com.br/343p6p4_1481509" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-brand-dark font-display font-extrabold text-sm shadow-neon active:scale-95 transition-all">
+        <span class="whitespace-nowrap">Blindar meu caixa</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </a>
     </div>
   </div>
 
-  <!-- =====================================================================
-       SCRIPTS: ABAS DO SMARTPHONE, SIMULADOR DE DESCONTO, FAQ, REVEAL E CAKTO
+  <!-- =+
+       SCRIPTS: ABAS DO SMARTPHONE, SIMULADOR DE DESCONTO, FAQ, REVEAL, CHECKOUT E BARRA FIXA
        ===================================================================== -->
   <script>
     // 1. Abas interativas do Mockup de Smartphone
@@ -1096,106 +1186,57 @@
         <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
           <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
           <div>
-            <p class="text-[9px] font-semibold text-emerald-700 uppercase">Diagnóstico:</p>
+            <p class="text-[9px] font-semibold text-emerald-700 uppercase">Diagnóstico de margem:</p>
             <p class="text-xs font-extrabold text-emerald-950">LUCRO SAUDÁVEL</p>
           </div>
         </div>
-        <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2.5">
-          <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
-            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
-              <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="5"></circle>
-              <circle cx="18" cy="18" r="14" fill="none" stroke="#0f766e" stroke-width="5" stroke-dasharray="44 100"></circle>
-              <circle cx="18" cy="18" r="14" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="23 100" stroke-dashoffset="-44"></circle>
-              <circle cx="18" cy="18" r="14" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="33 100" stroke-dashoffset="-67"></circle>
-            </svg>
-            <span class="absolute text-[9px] font-extrabold text-slate-700">100%</span>
-          </div>
-          <div class="flex-1 space-y-1 text-[10px]">
-            <div class="flex justify-between">
-              <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-teal-700"></span>Breakdown</span>
-              <span class="font-bold text-slate-800">R$ 43,50</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Custos Fixos</span>
-              <span class="font-bold text-slate-800">R$ 26,90</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-green-500"></span>Margem Real</span>
-              <span class="font-bold text-emerald-700">R$ 16,60</span>
-            </div>
-          </div>
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200 space-y-1.5 text-[10px]">
+          <div class="flex justify-between"><span class="text-slate-600">Composição do preço</span><span class="font-bold text-slate-800">R$ 43,50</span></div>
+          <div class="flex h-2.5 rounded-full overflow-hidden"><span class="bg-teal-700" style="width:61.8%"></span><span class="bg-green-500" style="width:38.2%"></span></div>
+          <div class="flex justify-between"><span class="text-slate-600">Custos e taxas (61,8%)</span><span class="font-bold text-slate-800">R$ 26,90</span></div>
+          <div class="flex justify-between"><span class="text-slate-600">Lucro líquido (38,2%)</span><span class="font-bold text-emerald-700">R$ 16,60</span></div>
         </div>
         <div class="p-2.5 rounded-xl bg-emerald-50/95 border border-emerald-200 flex items-start gap-2">
           <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">🔒</span>
           <div>
-            <p class="text-[10px] font-extrabold text-emerald-950 uppercase">Guia de Desconto Seguro</p>
-            <p class="text-[10px] text-emerald-800 leading-snug">
-              Calcule descontos com segurança para garantir sua margem ideal de lucro.
-            </p>
+            <p class="text-[10px] font-extrabold text-emerald-950 uppercase">Desconto máximo seguro</p>
+            <p class="text-[10px] text-emerald-800 leading-snug">Saiba até onde pode baixar o preço sem cair abaixo do seu preço mínimo.</p>
           </div>
         </div>
       `,
       custos: `
         <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-          <p class="text-[10px] font-extrabold uppercase text-slate-700">Rateio de Custos Fixos &amp; Variáveis</p>
-          <div class="flex justify-between text-xs py-1 border-b border-slate-100">
-            <span class="text-slate-600">Custo Direto / Insumo</span>
-            <span class="font-bold text-slate-900">R$ 18,40</span>
-          </div>
-          <div class="flex justify-between text-xs py-1 border-b border-slate-100">
-            <span class="text-slate-600">Embalagem &amp; Entrega</span>
-            <span class="font-bold text-slate-900">R$ 3,20</span>
-          </div>
-          <div class="flex justify-between text-xs py-1 border-b border-slate-100">
-            <span class="text-slate-600">Taxas Pix / Maquininha</span>
-            <span class="font-bold text-amber-600">R$ 2,10</span>
-          </div>
-          <div class="flex justify-between text-xs py-1">
-            <span class="text-slate-600">Parcela Custos Fixos</span>
-            <span class="font-bold text-slate-900">R$ 3,20</span>
-          </div>
+          <p class="text-[10px] font-extrabold uppercase text-slate-700">Seus custos fixos do mês</p>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100"><span class="text-slate-600">Aluguel / espaço</span><span class="font-bold text-slate-900">R$ 900,00</span></div>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100"><span class="text-slate-600">Energia, água e internet</span><span class="font-bold text-slate-900">R$ 420,00</span></div>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100"><span class="text-slate-600">MEI, contador e sistemas</span><span class="font-bold text-slate-900">R$ 380,00</span></div>
+          <div class="flex justify-between text-xs py-1"><span class="text-slate-600">Outros custos fixos</span><span class="font-bold text-slate-900">R$ 300,00</span></div>
         </div>
         <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-900">
-          <strong>Custo Total Real: R$ 26,90.</strong> Tudo abaixo disso significa prejuízo direto no seu caixa.
+          <strong>Total: R$ 2.000,00/mês.</strong> O painel rateia esse valor em cada venda, para nenhum custo ficar fora do preço.
         </div>
       `,
-      desconto: `
+      valor: `
         <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
-          <p class="text-[10px] font-extrabold uppercase text-slate-700">Teste de Desconto Antes de Ofertar</p>
-          <div class="grid grid-cols-3 gap-1.5 text-center pt-1">
-            <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
-              <p class="text-[9px] font-bold text-emerald-700">5% OFF</p>
-              <p class="text-xs font-extrabold text-emerald-950">R$ 41,32</p>
-              <p class="text-[9px] text-emerald-600">Lucro OK ✓</p>
-            </div>
-            <div class="p-2 rounded-lg bg-amber-50 border border-amber-200">
-              <p class="text-[9px] font-bold text-amber-700">12% OFF</p>
-              <p class="text-xs font-extrabold text-amber-950">R$ 38,28</p>
-              <p class="text-[9px] text-amber-700">Alerta ⚠️</p>
-            </div>
-            <div class="p-2 rounded-lg bg-red-50 border border-red-200">
-              <p class="text-[9px] font-bold text-red-700">35% OFF</p>
-              <p class="text-xs font-extrabold text-red-950">R$ 28,27</p>
-              <p class="text-[9px] text-red-600">Prejuízo ✕</p>
-            </div>
-          </div>
+          <p class="text-[10px] font-extrabold uppercase text-slate-700">Estratégias para vender ganhando mais</p>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100"><span class="text-slate-600">Preço premium sugerido</span><span class="font-bold text-emerald-700">R$ 54,38</span></div>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100"><span class="text-slate-600">Combo 2 unidades</span><span class="font-bold text-slate-900">R$ 81,90</span></div>
+          <div class="flex justify-between text-xs py-1"><span class="text-slate-600">Pix com 5% OFF</span><span class="font-bold text-slate-900">R$ 41,33</span></div>
         </div>
         <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[10px] text-amber-950">
-          <strong>Regra de Ouro:</strong> Nunca dê desconto maior que a margem de segurança calculada no painel.
+          Em vez de cortar o preço, monte <strong>combos e kits</strong> que aumentam o ticket sem destruir sua margem.
         </div>
       `,
       ia: `
-        <div class="p-3 rounded-xl bg-gradient-to-br from-[#053827] to-[#0a5239] text-white space-y-2">
-          <div class="flex items-center gap-1.5">
-            <span class="text-sm">🤖</span>
-            <p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-200">Consultor IA • Orientação</p>
-          </div>
-          <p class="text-[11px] leading-relaxed text-emerald-50">
-            "Seu Preço Ideal é <strong>R$ 43,50</strong> com lucro líquido de <strong>R$ 16,60</strong>. Se o cliente pedir desconto, ofereça um combo de 2 unidades por <strong>R$ 81,90</strong> em vez de cortar sua margem!"
+        <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+          <p class="text-[10px] font-extrabold uppercase text-slate-700">Prompt pronto para a sua IA</p>
+          <p class="text-[10px] leading-relaxed text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2">
+            "Analise meu produto: preço ideal R$ 43,50, custo total R$ 26,90 e margem de 38,2%. Sugira combos, um reajuste de preço e como responder quando o cliente pedir desconto..."
           </p>
+          <div class="text-center text-[11px] font-extrabold text-white bg-[#0a5239] rounded-lg py-2">Copiar prompt pronto</div>
         </div>
-        <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-[10px] text-slate-700">
-          ✨ Tire dúvidas sobre metas, combos e reajustes 24h por dia direto no celular.
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-900">
+          Cole no <strong>ChatGPT ou Gemini</strong> e receba estratégias de combo, reajuste e negociação com os seus números.
         </div>
       `
     };
@@ -1205,7 +1246,7 @@
       if (!container || !phoneTabsData[tabKey]) return;
       container.innerHTML = phoneTabsData[tabKey];
 
-      ['calcular', 'custos', 'desconto', 'ia'].forEach((key) => {
+      ['calcular', 'custos', 'valor', 'ia'].forEach((key) => {
         const btn = document.getElementById(`tab-btn-${key}`);
         if (!btn) return;
         if (key === tabKey) {
@@ -1245,11 +1286,11 @@
       const marginAfter = discountedPrice > 0 ? (profitAfter / discountedPrice) * 100 : 0;
 
       document.getElementById('sim-profit-before').textContent = formatBRL(profitBefore);
-      document.getElementById('sim-margin-before').textContent = `Margem: ${marginBefore.toFixed(1)}%`;
+      document.getElementById('sim-margin-before').textContent = `Margem: ${marginBefore.toFixed(1).replace('.', ',')}%`;
 
       document.getElementById('sim-new-price-text').textContent = `Novo preço com ${discountPct}% OFF: ${formatBRL(discountedPrice)}`;
       document.getElementById('sim-profit-after').textContent = formatBRL(profitAfter);
-      document.getElementById('sim-margin-after').textContent = `Margem: ${marginAfter.toFixed(1)}%`;
+      document.getElementById('sim-margin-after').textContent = `Margem: ${marginAfter.toFixed(1).replace('.', ',')}%`;
 
       const afterBox = document.getElementById('sim-after-box');
       const afterTitle = document.getElementById('sim-after-title');
@@ -1262,7 +1303,7 @@
         afterTitle.className = 'text-xs font-bold uppercase tracking-wider text-red-300 mb-1';
         profitAfterEl.className = 'font-display font-extrabold text-2xl sm:text-3xl text-red-400';
         alertBanner.className = 'p-4 rounded-2xl bg-red-500/15 border border-red-400/45 flex flex-col sm:flex-row items-center justify-between gap-4';
-        alertText.innerHTML = `🚨 <strong>PERIGO DE PREJUÍZO:</strong> Com <strong>${discountPct}%</strong> de desconto, você <strong>perde ${formatBRL(Math.abs(profitAfter))}</strong> em cada venda! O <strong>Caixa Blindado</strong> bloqueia esse erro antes de você ofertar.`;
+        alertText.innerHTML = `🚨 <strong>PERIGO DE PREJUÍZO:</strong> Com <strong>${discountPct}%</strong> de desconto, você <strong>perde ${formatBRL(Math.abs(profitAfter))}</strong> em cada venda! O <strong>Caixa Blindado</strong> mostra esse limite antes de você ofertar.`;
       } else if (profitBefore > 0 && profitAfter < profitBefore * 0.65) {
         const lostPct = ((profitBefore - profitAfter) / profitBefore) * 100;
         afterBox.className = 'p-5 rounded-2xl bg-amber-950/35 border border-amber-400/45 transition-colors';
@@ -1275,7 +1316,7 @@
         afterTitle.className = 'text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1';
         profitAfterEl.className = 'font-display font-extrabold text-2xl sm:text-3xl text-emerald-300';
         alertBanner.className = 'p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex flex-col sm:flex-row items-center justify-between gap-4';
-        alertText.innerHTML = `✅ <strong>Faixa Controlada:</strong> Nesse cenário ainda sobra <strong>${formatBRL(profitAfter)}</strong>. No painel completo você ainda embute taxas fixas e pede dicas ao <strong>Consultor IA</strong>.`;
+        alertText.innerHTML = `✅ <strong>Faixa Controlada:</strong> Nesse cenário ainda sobra <strong>${formatBRL(profitAfter)}</strong>. No painel completo você ainda embute os custos fixos e gera um prompt pronto para pedir estratégias à sua IA.`;
       }
     }
 
@@ -1315,81 +1356,23 @@
       elements.forEach((el) => observer.observe(el));
     }
 
-    // 5. Configuração do Link de Checkout da Cakto
-    const STORAGE_KEY_CAKTO_URL = 'caixa_blindado_cakto_checkout_url';
-
-    function getConfiguredCheckoutUrl() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_CAKTO_URL);
-        if (saved && saved.trim()) return saved.trim();
-      } catch (e) {}
-      return (DEFAULT_CAKTO_CHECKOUT_URL || '').trim();
-    }
-
-    function updateCheckoutStatusBadge() {
-      const badge = document.getElementById('checkout-status-badge');
-      if (!badge) return;
-      const url = getConfiguredCheckoutUrl();
-      badge.textContent = url
-        ? '✓ Checkout Cakto conectado (clique para editar link)'
-        : '⚙️ Configurar link do checkout Cakto';
-    }
+    // 5. Checkout Cakto (link fixo)
+    const CHECKOUT_URL = 'https://pay.cakto.com.br/343p6p4_1481509';
 
     function handleCheckoutClick() {
-      const checkoutUrl = getConfiguredCheckoutUrl();
-      if (checkoutUrl) {
-        window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
-      } else {
-        openCheckoutConfigModal(true);
-      }
+      window.open(CHECKOUT_URL, '_blank', 'noopener,noreferrer');
     }
 
-    function openCheckoutConfigModal(fromCtaClick = false) {
-      const modal = document.getElementById('checkout-config-modal');
-      const input = document.getElementById('cakto-url-input');
-      const feedback = document.getElementById('modal-feedback');
-      if (!modal || !input) return;
-
-      input.value = getConfiguredCheckoutUrl();
-      if (fromCtaClick) {
-        feedback.textContent = 'Cole o link de checkout do seu produto na Cakto para ativar o redirecionamento deste botão.';
-        feedback.className = 'text-xs rounded-xl px-3 py-2 mb-3 bg-amber-500/15 border border-amber-400/30 text-amber-200';
-      } else {
-        feedback.className = 'hidden';
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCheckoutConfigModal() {
-      const modal = document.getElementById('checkout-config-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveCheckoutUrl() {
-      const input = document.getElementById('cakto-url-input');
-      const feedback = document.getElementById('modal-feedback');
-      if (!input || !feedback) return;
-
-      const rawUrl = input.value.trim();
-      if (!rawUrl || (!rawUrl.startsWith('http://') && !rawUrl.startsWith('https://'))) {
-        feedback.textContent = 'Informe um link válido começando com https:// (ex.: https://pay.cakto.com.br/...).';
-        feedback.className = 'text-xs rounded-xl px-3 py-2 mb-3 bg-red-500/15 border border-red-400/30 text-red-200';
-        return;
-      }
-
-      try {
-        localStorage.setItem(STORAGE_KEY_CAKTO_URL, rawUrl);
-      } catch (e) {}
-
-      updateCheckoutStatusBadge();
-      feedback.textContent = 'Link salvo! Agora todos os botões de compra abrem seu checkout da Cakto.';
-      feedback.className = 'text-xs rounded-xl px-3 py-2 mb-3 bg-emerald-500/15 border border-emerald-400/30 text-emerald-200';
-
-      setTimeout(() => closeCheckoutConfigModal(), 1000);
+    // 6. Barra de compra fixa no mobile (aparece após o hero)
+    function initStickyCta() {
+      const bar = document.getElementById('sticky-cta');
+      if (!bar) return;
+      const onScroll = () => {
+        if (window.scrollY > 650) bar.classList.remove('translate-y-full');
+        else bar.classList.add('translate-y-full');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     }
 
     // Inicialização
@@ -1399,7 +1382,7 @@
         if (el) el.addEventListener('input', updateDiscountSimulator);
       });
       updateDiscountSimulator();
-      updateCheckoutStatusBadge();
+      initStickyCta();
       initScrollReveal();
     });
   </script>
