@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caixa Blindado &amp; Lucro Real — Painel de Precificação Inteligente para o seu Celular</title>
+  <meta name="description" content="Descubra no celular o preço certo de cada produto ou serviço, enxergue sua margem de lucro real, evite prejuízos nos descontos e conte com o Consultor IA." />
+
+  <!-- Fontes Google: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#04100c',
+              surface: '#071913',
+              card: '#0b241c',
+              emerald: '#10b981',
+              neon: '#34d399',
+              gold: '#f59e0b',
+              amber: '#fbbf24',
+            }
+          },
+          boxShadow: {
+            'neon': '0 0 38px -5px rgba(16, 185, 129, 0.45)',
+            'gold': '0 0 32px -5px rgba(245, 158, 11, 0.4)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #04100c;
+      color: #f0fdf4;
+      overflow-x: hidden;
+    }
+
+    /* Grade tecnológica sutil de fundo */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(16, 185, 129, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.065) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    /* Gradientes metálicos para destaques */
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-emerald {
+      background: linear-gradient(135deg, #a7f3d0 0%, #34d399 50%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Borda iluminada da oferta */
+    .offer-border {
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.65), rgba(251, 191, 36, 0.55), rgba(16, 185, 129, 0.3));
+      padding: 1.5px;
+    }
+
+    /* Keyframes de ícones animados */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
+    @keyframes floatCoin {
+      0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35)); }
+      50% { transform: translateY(-7px) scale(1.06); filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.75)); }
+    }
+
+    @keyframes shieldAura {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.4)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.85)); }
+    }
+
+    @keyframes barGrow {
+      0%, 100% { transform: scaleY(0.65); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes boltZap {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.4)); }
+      50% { transform: scale(1.14) rotate(-4deg); filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.9)); }
+    }
+
+    @keyframes pulseGlowBtn {
+      0%, 100% { box-shadow: 0 0 24px rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 44px rgba(52, 211, 153, 0.75); }
+    }
+
+    @keyframes particleDrift {
+      0% { transform: translateY(0) translateX(0); opacity: 0.25; }
+      50% { transform: translateY(-22px) translateX(10px); opacity: 0.7; }
+      100% { transform: translateY(0) translateX(0); opacity: 0.25; }
+    }
+
+    .anim-float { animation: floatSlow 5.5s ease-in-out infinite; }
+    .anim-float-delay { animation: floatSlow 5.5s ease-in-out 2.3s infinite; }
+    .anim-coin { animation: floatCoin 3.6s ease-in-out infinite; }
+    .anim-shield { animation: shieldAura 3.2s ease-in-out infinite; }
+    .anim-bolt { animation: boltZap 2.4s ease-in-out infinite; }
+    .anim-cta-glow { animation: pulseGlowBtn 2.8s ease-in-out infinite; }
+
+    .bar-1 { transform-origin: bottom; animation: barGrow 2.6s ease-in-out infinite; }
+    .bar-2 { transform-origin: bottom; animation: barGrow 2.6s ease-in-out 0.35s infinite; }
+    .bar-3 { transform-origin: bottom; animation: barGrow 2.6s ease-in-out 0.7s infinite; }
+    .bar-4 { transform-origin: bottom; animation: barGrow 2.6s ease-in-out 1.05s infinite; }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sliders customizados */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(16, 185, 129, 0.22);
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #fbbf24);
+      cursor: pointer;
+      border: 2.5px solid #04100c;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.8);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #fbbf24);
+      cursor: pointer;
+      border: 2.5px solid #04100c;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.8);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-400 selection:text-brand-dark">
+
+  <!-- =====================================================================
+       CONFIGURAÇÃO DO LINK DE CHECKOUT DA CAKTO
+       ===================================================================== -->
+  <script>
+    // Cole aqui o link do seu checkout da Cakto quando estiver pronto (ex: "https://pay.cakto.com.br/seu-codigo")
+    const DEFAULT_CAKTO_CHECKOUT_URL = "";
+  </script>
+
+  <!-- 1. BARRA DE TOPO FIXA LIMPA -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-brand-dark/85 backdrop-blur-lg border-b border-emerald-500/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#topo" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-emerald-400/10 border border-emerald-400/45 flex items-center justify-center shadow-neon">
+          <!-- Escudo animado -->
+          <svg class="w-5 h-5 text-emerald-400 anim-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white block">
+            Caixa Blindado <span class="text-gradient-gold">&amp; Lucro Real</span>
+          </span>
+          <span class="hidden sm:block text-[11px] text-emerald-300/75">Precificação Inteligente + Consultor IA</span>
+        </div>
+      </a>
+
+      <!-- Links Rápidos (Desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-emerald-100/80">
+        <a href="#problema" class="hover:text-emerald-300 transition-colors">Por que usar</a>
+        <a href="#como-funciona" class="hover:text-emerald-300 transition-colors">Como funciona</a>
+        <a href="#simulador" class="hover:text-emerald-300 transition-colors">Simulador</a>
+        <a href="#kit" class="hover:text-emerald-300 transition-colors">O que você recebe</a>
+        <a href="#faq" class="hover:text-emerald-300 transition-colors">Dúvidas</a>
+      </nav>
+
+      <!-- CTA + Engrenagem discreta de configuração do checkout -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="openCheckoutConfigModal()"
+          title="Configurar link de checkout da Cakto"
+          class="p-2.5 rounded-xl bg-brand-surface hover:bg-emerald-900/60 border border-emerald-500/25 text-emerald-300/75 hover:text-emerald-200 transition-colors"
+          aria-label="Configurar link de checkout da Cakto"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="#oferta"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-xs sm:text-sm shadow-neon transition-all active:scale-95"
+        >
+          <span>Acessar — R$ 47</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION DE ALTO IMPACTO -->
+  <section id="topo" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 bg-grid-pattern overflow-hidden">
+    <!-- Luzes e Partículas Ambientais -->
+    <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full bg-emerald-500/15 blur-[130px]"></div>
+    <div class="pointer-events-none absolute top-40 -right-28 w-[380px] h-[380px] rounded-full bg-amber-500/12 blur-[110px]"></div>
+    <div class="pointer-events-none absolute top-32 left-12 w-2 h-2 rounded-full bg-emerald-400" style="animation: particleDrift 6s infinite;"></div>
+    <div class="pointer-events-none absolute top-64 right-24 w-2.5 h-2.5 rounded-full bg-amber-400" style="animation: particleDrift 7.5s 1.2s infinite;"></div>
+    <div class="pointer-events-none absolute bottom-24 left-1/3 w-1.5 h-1.5 rounded-full bg-emerald-300" style="animation: particleDrift 5.5s 2s infinite;"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Coluna Esquerda: Headline, Subtítulo, Badges e CTA -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Pill Superior -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-emerald-400/35 text-emerald-300 text-xs font-bold tracking-wide mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>O PAINEL DE PRECIFICAÇÃO INTELIGENTE PARA O SEU CELULAR</span>
+          </div>
+
+          <!-- Headline Principal -->
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] leading-[1.12] tracking-tight text-white mb-5">
+            Pare de trabalhar duro o mês inteiro para no final <span class="text-gradient-gold">não ver dinheiro sobrar</span> no bolso.
+          </h1>
+
+          <!-- Subtítulo Didático -->
+          <p class="text-base sm:text-lg text-emerald-100/85 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7">
+            Vender muito não significa ter lucro. Com o <strong class="text-white">Caixa Blindado &amp; Lucro Real</strong>, você descobre no celular o <strong class="text-emerald-300">preço exato</strong> para cobrar, protege seu caixa contra descontos perigosos e conta com um <strong class="text-amber-300">Consultor IA</strong> passo a passo.
+          </p>
+
+          <!-- Badges Animados: Preço Ideal • Margem Real • Consultor IA -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-surface/95 border border-emerald-400/30 text-xs font-bold text-white">
+              <span class="text-emerald-400 anim-shield inline-flex">🎯</span>
+              <span>PREÇO IDEAL</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-surface/95 border border-emerald-400/30 text-xs font-bold text-white">
+              <span class="text-emerald-400 inline-flex items-end gap-0.5 h-3.5">
+                <span class="w-1 h-2 bg-emerald-400 rounded-xs bar-1"></span>
+                <span class="w-1 h-3 bg-emerald-400 rounded-xs bar-2"></span>
+                <span class="w-1 h-3.5 bg-amber-400 rounded-xs bar-3"></span>
+              </span>
+              <span>MARGEM REAL</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-surface/95 border border-amber-400/35 text-xs font-bold text-white">
+              <span class="text-amber-300 anim-bolt inline-flex">🛡️</span>
+              <span>CONSULTOR IA</span>
+            </div>
+          </div>
+
+          <!-- Botão CTA Principal -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-6">
+            <a
+              href="#oferta"
+              class="anim-cta-glow inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-base sm:text-lg tracking-tight transition-all active:scale-[0.98]"
+            >
+              <span>Quero Blindar Meu Caixa Agora — R$ 47</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Garantia / Pagamento Único -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-emerald-200/80">
+            <span class="flex items-center gap-1.5"><strong class="text-amber-300">✓</strong> Pagamento único (sem mensalidade)</span>
+            <span class="flex items-center gap-1.5"><strong class="text-emerald-400">✓</strong> Acesso vitalício no celular</span>
+            <span class="flex items-center gap-1.5"><strong class="text-emerald-400">✓</strong> Garantia de 7 dias</span>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Mockup Interativo de Smartphone + Cards Flutuantes Animados -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <!-- Card Flutuante 1: Gráfico de Barras Crescendo -->
+          <div class="hidden sm:flex anim-float items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-brand-surface/95 border border-emerald-400/35 shadow-xl backdrop-blur-md absolute -left-5 top-8 z-20">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-end justify-center gap-1 p-2">
+              <span class="w-1.5 h-2.5 bg-emerald-400 rounded-xs bar-1"></span>
+              <span class="w-1.5 h-3.5 bg-emerald-400 rounded-xs bar-2"></span>
+              <span class="w-1.5 h-4 bg-emerald-300 rounded-xs bar-3"></span>
+              <span class="w-1.5 h-5 bg-amber-400 rounded-xs bar-4"></span>
+            </div>
+            <div class="text-left leading-tight">
+              <p class="text-xs font-bold text-white">Decisões mais</p>
+              <p class="text-[11px] text-emerald-300 font-semibold">assertivas</p>
+            </div>
+          </div>
+
+          <!-- Card Flutuante 2: Moedas Douradas Flutuando -->
+          <div class="hidden sm:flex anim-float-delay items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-brand-surface/95 border border-amber-400/40 shadow-xl backdrop-blur-md absolute -left-7 bottom-20 z-20">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/45 flex items-center justify-center anim-coin">
+              <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+                <path d="M4 6v4c0 1.66 3.58 3 8 3s8-1.34 8-3V6" opacity="0.85"></path>
+                <path d="M4 10v4c0 1.66 3.58 3 8 3s8-1.34 8-3v-4" opacity="0.7"></path>
+                <path d="M4 14v4c0 1.66 3.58 3 8 3s8-1.34 8-3v-4" opacity="0.55"></path>
+              </svg>
+            </div>
+            <div class="text-left leading-tight">
+              <p class="text-xs font-bold text-white">Aumente</p>
+              <p class="text-[11px] text-amber-300 font-semibold">seu lucro real</p>
+            </div>
+          </div>
+
+          <!-- Card Flutuante 3: Raio Pulsando -->
+          <div class="hidden sm:flex anim-float items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-brand-surface/95 border border-emerald-400/35 shadow-xl backdrop-blur-md absolute -right-5 bottom-12 z-20">
+            <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center anim-bolt">
+              <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path>
+              </svg>
+            </div>
+            <div class="text-left leading-tight">
+              <p class="text-xs font-bold text-white">Rápido, intuitivo</p>
+              <p class="text-[11px] text-emerald-300 font-semibold">e seguro</p>
+            </div>
+          </div>
+
+          <!-- Smartphone Frame -->
+          <div class="relative w-full max-w-[335px] rounded-[2.65rem] p-2.5 bg-gradient-to-b from-slate-500 via-slate-800 to-slate-950 shadow-[0_28px_75px_rgba(0,0,0,0.9)] border border-emerald-400/30">
+            <div class="rounded-[2.15rem] bg-slate-50 text-slate-900 overflow-hidden shadow-inner">
+              <!-- Barra Superior Celular -->
+              <div class="bg-[#053827] text-white px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-semibold">
+                <span>9:41</span>
+                <div class="w-20 h-4 bg-black rounded-full"></div>
+                <span class="text-[10px]">5G • 100%</span>
+              </div>
+
+              <!-- Cabeçalho Interno do App -->
+              <div class="bg-gradient-to-b from-[#053827] to-[#0a5239] px-4 pt-2 pb-4 text-center text-white">
+                <div class="inline-flex items-center gap-1.5 justify-center">
+                  <span class="font-display font-extrabold text-base tracking-wide">CAIXA BLINDADO</span>
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-400/20 border border-emerald-300/45 text-emerald-300 text-xs anim-shield">✓</span>
+                </div>
+                <p class="text-[10px] text-emerald-200/85 mt-0.5">Toque nas abas abaixo para explorar</p>
+              </div>
+
+              <!-- Abas Clicáveis Reais -->
+              <div class="px-3 pt-2.5 pb-3.5 space-y-2.5 bg-slate-100">
+                <div class="grid grid-cols-4 gap-1 bg-white p-1 rounded-xl border border-slate-200 text-[9px] font-bold text-center">
+                  <button type="button" onclick="switchPhoneTab('calcular')" id="tab-btn-calcular" class="py-1.5 px-1 rounded-lg bg-[#0a5239] text-white transition-colors">
+                    CALCULAR
+                  </button>
+                  <button type="button" onclick="switchPhoneTab('custos')" id="tab-btn-custos" class="py-1.5 px-1 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
+                    CUSTOS FIXOS
+                  </button>
+                  <button type="button" onclick="switchPhoneTab('desconto')" id="tab-btn-desconto" class="py-1.5 px-1 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors">
+                    DESCONTO
+                  </button>
+                  <button type="button" onclick="switchPhoneTab('ia')" id="tab-btn-ia" class="py-1.5 px-1 rounded-lg text-emerald-700 hover:bg-emerald-50 transition-colors">
+                    CONSULTOR IA
+                  </button>
+                </div>
+
+                <!-- Conteúdo Dinâmico da Tela -->
+                <div id="phone-screen-content" class="space-y-2.5 min-h-[268px]">
+                  <!-- Conteúdo padrão: aba Calcular -->
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="p-2.5 rounded-xl bg-emerald-100/95 border border-emerald-300">
+                      <p class="text-[9px] font-bold uppercase text-emerald-800">Preço Ideal</p>
+                      <p class="font-display font-extrabold text-lg text-emerald-950">R$ 43,50</p>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                      <p class="text-[9px] font-bold uppercase text-slate-500">Preço Mínimo</p>
+                      <p class="font-display font-extrabold text-lg text-slate-800">R$ 28,90</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                    <div>
+                      <p class="text-[9px] font-semibold text-emerald-700 uppercase">Diagnóstico:</p>
+                      <p class="text-xs font-extrabold text-emerald-950">LUCRO SAUDÁVEL</p>
+                    </div>
+                  </div>
+
+                  <!-- Gráfico Rosquinha + Breakdown -->
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2.5">
+                    <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                      <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+                        <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="5"></circle>
+                        <circle cx="18" cy="18" r="14" fill="none" stroke="#0f766e" stroke-width="5" stroke-dasharray="44 100"></circle>
+                        <circle cx="18" cy="18" r="14" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="23 100" stroke-dashoffset="-44"></circle>
+                        <circle cx="18" cy="18" r="14" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="33 100" stroke-dashoffset="-67"></circle>
+                      </svg>
+                      <span class="absolute text-[9px] font-extrabold text-slate-700">100%</span>
+                    </div>
+                    <div class="flex-1 space-y-1 text-[10px]">
+                      <div class="flex justify-between">
+                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-teal-700"></span>Breakdown</span>
+                        <span class="font-bold text-slate-800">R$ 43,50</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Custos Fixos</span>
+                        <span class="font-bold text-slate-800">R$ 26,90</span>
+                      </div>
+                      <div class="flex justify-between">
+                        <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-green-500"></span>Margem Real</span>
+                        <span class="font-bold text-emerald-700">R$ 16,60</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Guia de Desconto Seguro -->
+                  <div class="p-2.5 rounded-xl bg-emerald-50/95 border border-emerald-200 flex items-start gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">🔒</span>
+                    <div>
+                      <p class="text-[10px] font-extrabold text-emerald-950 uppercase">Guia de Desconto Seguro</p>
+                      <p class="text-[10px] text-emerald-800 leading-snug">
+                        Calcule descontos com segurança para garantir sua margem ideal de lucro.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SEÇÃO DIDÁTICA: O PROBLEMA INVISÍVEL (LADO A LADO + 3 ERROS) -->
+  <section id="problema" class="py-16 sm:py-24 bg-brand-surface/85 border-y border-emerald-500/15">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Entenda de Forma Simples
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">
+          O Problema Invisível que faz você <span class="text-gradient-gold">pagar para trabalhar</span>
+        </h2>
+        <p class="text-sm sm:text-base text-emerald-100/80">
+          Veja a diferença entre quem coloca preço no olho e quem blinda o caixa antes de vender:
+        </p>
+      </div>
+
+      <!-- Comparativo Lado a Lado -->
+      <div class="grid md:grid-cols-2 gap-6 mb-12 reveal">
+        <!-- Lado Esquerdo: No Achismo -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-red-950/25 border border-red-500/30">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-red-500/20 border border-red-400/40 flex items-center justify-center text-red-300 font-bold text-lg">✕</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Como a maioria precifica no achismo</h3>
+              <p class="text-xs text-red-300/85">Parece que está dando lucro, mas o caixa esvazia</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3.5 text-sm text-red-100/85">
+            <li class="flex items-start gap-2.5">
+              <span class="text-red-400 font-bold mt-0.5">•</span>
+              <span>Olha o preço do concorrente e cobra parecido sem saber os próprios custos.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-red-400 font-bold mt-0.5">•</span>
+              <span>Soma só o material e esquece taxas de Pix/cartão, embalagem, luz e deslocamento.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-red-400 font-bold mt-0.5">•</span>
+              <span>Dá 10% ou 15% de desconto na hora para fechar venda sem saber se sobrou lucro.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-red-400 font-bold mt-0.5">•</span>
+              <span>Vê dinheiro entrando no mês, mas na hora de pagar contas não sobra nada.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Lado Direito: Com Caixa Blindado -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-emerald-950/45 border border-emerald-400/45 shadow-neon">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 font-bold text-lg anim-shield">✓</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-white">Como você precifica com o Caixa Blindado</h3>
+              <p class="text-xs text-emerald-300 font-semibold">Clareza total direto na tela do seu celular</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3.5 text-sm text-emerald-50">
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+              <span>Calcula o <strong>Preço Ideal</strong> baseado na realidade do seu negócio.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+              <span>Embute custos fixos, taxas e despesas invisíveis automaticamente na conta.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+              <span>Mostra o <strong>Preço Mínimo</strong> e o limite exato de <strong>Desconto Seguro</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-300 font-bold mt-0.5">✓</span>
+              <span>Conta com o <strong>Consultor IA</strong> para tirar dúvidas e aumentar o lucro por venda.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Os 3 Erros que Comem o Lucro (Explicados de forma super didática) -->
+      <div class="grid md:grid-cols-3 gap-5 reveal">
+        <div class="p-5 rounded-2xl bg-brand-card border border-emerald-500/20">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">Erro #1 • Custos Ocultos</div>
+          <h4 class="font-display font-bold text-base text-white mb-2">Esquecer os custos fixos</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+            Internet, aluguel, energia, MEI e taxas da maquininha precisam entrar na conta de cada venda — senão você paga do seu próprio bolso.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-brand-card border border-emerald-500/20">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">Erro #2 • Impulso</div>
+          <h4 class="font-display font-bold text-base text-white mb-2">Dar desconto no escuro</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+            Um desconto de 15% no preço final não tira 15% do seu lucro — muitas vezes ele <strong>come 60% a 100%</strong> de tudo o que sobraria para você.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-brand-card border border-emerald-500/20">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">Erro #3 • Ilusão de Caixa</div>
+          <h4 class="font-display font-bold text-base text-white mb-2">Confundir faturamento com lucro</h4>
+          <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+            Vender R$ 10.000 no mês não significa que você ganhou R$ 10.000. Lucro real é apenas o que sobra limpo depois de pagar tudo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMO FUNCIONA EM 3 PASSOS SIMPLES -->
+  <section id="como-funciona" class="py-16 sm:py-24 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Rápido e Sem Complicação
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">
+          Como funciona em <span class="text-gradient-emerald">3 passos simples</span>
+        </h2>
+        <p class="text-sm sm:text-base text-emerald-100/80">
+          Mesmo que você nunca tenha mexido com planilhas financeiras, você consegue usar em menos de 1 minuto no celular.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <!-- Passo 1 -->
+        <div class="p-6 rounded-3xl bg-brand-surface border border-emerald-500/25 hover:border-emerald-400/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-brand-dark font-display font-extrabold text-xl flex items-center justify-center mb-5 shadow-neon anim-float">
+            1
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">
+            Informe seu custo e despesas
+          </h3>
+          <p class="text-sm text-emerald-100/75 leading-relaxed">
+            Digite no celular quanto custa produzir ou comprar seu item/serviço e suas despesas básicas. Campos simples e diretos ao ponto.
+          </p>
+        </div>
+
+        <!-- Passo 2 -->
+        <div class="p-6 rounded-3xl bg-brand-surface border border-emerald-500/25 hover:border-emerald-400/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-brand-dark font-display font-extrabold text-xl flex items-center justify-center mb-5 shadow-neon anim-float-delay">
+            2
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">
+            Veja na hora o Preço Ideal e o Mínimo
+          </h3>
+          <p class="text-sm text-emerald-100/75 leading-relaxed">
+            O painel calcula instantaneamente quanto cobrar para lucrar bem e qual é o valor mínimo que você pode aceitar sem tomar prejuízo.
+          </p>
+        </div>
+
+        <!-- Passo 3 -->
+        <div class="p-6 rounded-3xl bg-brand-surface border border-amber-400/30 hover:border-amber-400/60 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-brand-dark font-display font-extrabold text-xl flex items-center justify-center mb-5 shadow-gold anim-coin">
+            3
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">
+            Tire dúvidas com o Consultor IA e aplique descontos sem prejuízo
+          </h3>
+          <p class="text-sm text-emerald-100/75 leading-relaxed">
+            Consulte a IA para montar combos e estratégias e use o Guia de Desconto Seguro para negociar com confiança.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MINI SIMULADOR INTERATIVO DE IMPACTO DO DESCONTO NO LUCRO -->
+  <section id="simulador" class="py-16 sm:py-24 bg-brand-surface/90 border-y border-emerald-500/20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Faça o Teste Agora
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-3">
+          Teste na prática como um desconto errado corrói seu lucro
+        </h2>
+        <p class="text-sm sm:text-base text-emerald-100/80">
+          Ajuste o <strong>preço de venda</strong>, o <strong>custo total</strong> e o <strong>desconto pedido pelo cliente</strong> para ver o que realmente sobra no seu bolso:
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-3xl bg-brand-dark border border-emerald-500/30 shadow-2xl reveal">
+        <!-- Inputs e Sliders Interativos -->
+        <div class="grid sm:grid-cols-3 gap-5 mb-8">
+          <!-- Preço de Venda -->
+          <div class="p-4 rounded-2xl bg-brand-surface border border-emerald-500/20">
+            <div class="flex justify-between items-center mb-2">
+              <label for="sim-price" class="text-xs font-semibold text-emerald-200">Preço de Venda:</label>
+              <span id="sim-price-val" class="font-display font-extrabold text-base text-white">R$ 50,00</span>
+            </div>
+            <input type="range" id="sim-price" min="20" max="300" step="5" value="50" class="w-full" />
+            <div class="flex justify-between text-[10px] text-emerald-300/60 mt-1">
+              <span>R$ 20</span>
+              <span>R$ 300</span>
+            </div>
+          </div>
+
+          <!-- Custo Total -->
+          <div class="p-4 rounded-2xl bg-brand-surface border border-emerald-500/20">
+            <div class="flex justify-between items-center mb-2">
+              <label for="sim-cost" class="text-xs font-semibold text-emerald-200">Custo + Taxas:</label>
+              <span id="sim-cost-val" class="font-display font-extrabold text-base text-white">R$ 35,00</span>
+            </div>
+            <input type="range" id="sim-cost" min="10" max="250" step="5" value="35" class="w-full" />
+            <div class="flex justify-between text-[10px] text-emerald-300/60 mt-1">
+              <span>R$ 10</span>
+              <span>R$ 250</span>
+            </div>
+          </div>
+
+          <!-- % de Desconto -->
+          <div class="p-4 rounded-2xl bg-brand-surface border border-amber-400/25">
+            <div class="flex justify-between items-center mb-2">
+              <label for="sim-discount" class="text-xs font-semibold text-amber-200">Desconto (%):</label>
+              <span id="sim-discount-val" class="font-display font-extrabold text-base text-amber-300">15%</span>
+            </div>
+            <input type="range" id="sim-discount" min="0" max="40" step="1" value="15" class="w-full" />
+            <div class="flex justify-between text-[10px] text-amber-300/60 mt-1">
+              <span>0%</span>
+              <span>40%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultado Antes vs Depois do Desconto -->
+        <div class="grid sm:grid-cols-2 gap-4 mb-5">
+          <!-- Antes do Desconto -->
+          <div class="p-5 rounded-2xl bg-emerald-950/45 border border-emerald-500/30">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">1. Lucro Antes do Desconto</p>
+            <p class="text-xs text-emerald-100/70 mb-3">Vendendo pelo preço cheio sem abaixar:</p>
+            <div class="flex items-baseline justify-between">
+              <span id="sim-profit-before" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-300">R$ 15,00</span>
+              <span id="sim-margin-before" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200">Margem: 30,0%</span>
+            </div>
+          </div>
+
+          <!-- Depois do Desconto -->
+          <div id="sim-after-box" class="p-5 rounded-2xl bg-amber-950/35 border border-amber-400/40 transition-colors">
+            <p id="sim-after-title" class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">2. Lucro Depois do Desconto</p>
+            <p id="sim-new-price-text" class="text-xs text-emerald-100/75 mb-3">Novo preço com 15% OFF: R$ 42,50</p>
+            <div class="flex items-baseline justify-between">
+              <span id="sim-profit-after" class="font-display font-extrabold text-2xl sm:text-3xl text-amber-300">R$ 7,50</span>
+              <span id="sim-margin-after" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200">Margem: 17,6%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerta Visual Didático -->
+        <div id="sim-alert-banner" class="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p id="sim-alert-text" class="text-xs sm:text-sm text-amber-100 leading-relaxed text-center sm:text-left">
+            ⚠️ <strong>Atenção:</strong> Um desconto de <strong>15%</strong> no preço cortou <strong>50,0%</strong> do seu lucro real! No <strong>Caixa Blindado</strong> você descobre exatamente até onde pode ir sem perder dinheiro.
+          </p>
+          <a href="#oferta" class="shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-brand-dark font-display font-extrabold text-xs sm:text-sm shadow-neon hover:brightness-110 transition-all">
+            Usar o Painel Completo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TUDO O QUE VOCÊ RECEBE NO KIT COMPLETO (4 CARDS + DESTAQUE APP NO CELULAR) -->
+  <section id="kit" class="py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Kit Completo Incluso
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">
+          Tudo o que você recebe ao garantir seu acesso hoje
+        </h2>
+        <p class="text-sm sm:text-base text-emerald-100/80">
+          Quatro ferramentas integradas em um só painel para blindar suas vendas todos os dias:
+        </p>
+      </div>
+
+      <!-- 4 Cards Principais com Ícones Animados -->
+      <div class="grid sm:grid-cols-2 gap-6 mb-8 reveal">
+        <!-- Card 1: Painel Mobile Inteligente -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-brand-surface border border-emerald-500/25 hover:border-emerald-400/50 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center mb-5 anim-float">
+            <svg class="w-7 h-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-white mb-2">
+            1. Painel Mobile Inteligente
+          </h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Interface limpa, rápida e feita para o dedo no celular. Calcule seu <strong>Preço Ideal</strong> e seu <strong>Preço Mínimo</strong> em segundos onde você estiver.
+          </p>
+        </div>
+
+        <!-- Card 2: Diagnóstico de Lucro Saudável -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-brand-surface border border-emerald-500/25 hover:border-emerald-400/50 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-end justify-center gap-1.5 p-3.5 mb-5">
+            <span class="w-2 h-3 bg-emerald-400 rounded-xs bar-1"></span>
+            <span class="w-2 h-5 bg-emerald-400 rounded-xs bar-2"></span>
+            <span class="w-2 h-6 bg-emerald-300 rounded-xs bar-3"></span>
+            <span class="w-2 h-7 bg-amber-400 rounded-xs bar-4"></span>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-white mb-2">
+            2. Diagnóstico de Lucro Saudável
+          </h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Enxergue um raio-X visual com gráfico mostrando quanto vai para custos fixos, quanto vai para despesas e quanto é <strong>lucro líquido real</strong>.
+          </p>
+        </div>
+
+        <!-- Card 3: Guia de Desconto Seguro -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-brand-surface border border-amber-400/25 hover:border-amber-400/55 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center mb-5 anim-shield">
+            <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-white mb-2">
+            3. Guia de Desconto Seguro
+          </h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Nunca mais dê desconto no susto. Simule promoções antes de anunciar e saiba o percentual exato que mantém a saúde do seu caixa.
+          </p>
+        </div>
+
+        <!-- Card 4: Consultor IA 24h -->
+        <div class="p-6 sm:p-7 rounded-3xl bg-brand-surface border border-amber-400/25 hover:border-amber-400/55 transition-all">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center mb-5 anim-bolt">
+            <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"></path>
+              <circle cx="9" cy="13" r="1"></circle>
+              <circle cx="15" cy="13" r="1"></circle>
+            </svg>
+          </div>
+          <h3 class="font-display font-extrabold text-xl text-white mb-2">
+            4. Consultor IA 24h
+          </h3>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Um assistente inteligente disponível 24 horas para ajudar você a precificar novos itens, montar combos lucrativos e tomar decisões melhores.
+          </p>
+        </div>
+      </div>
+
+      <!-- Destaque Didático: Funciona direto no navegador e instala como App sem ocupar memória -->
+      <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-emerald-950/80 via-brand-surface to-emerald-950/80 border border-emerald-400/35 flex flex-col md:flex-row items-center gap-6 reveal">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 flex items-center justify-center text-2xl shrink-0 anim-coin">
+          📲
+        </div>
+        <div class="text-center md:text-left">
+          <h4 class="font-display font-extrabold text-lg text-white mb-1">
+            Funciona direto no navegador do celular e vira um App na sua tela inicial!
+          </h4>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            Você não precisa baixar aplicativos pesados na Play Store ou App Store. Basta abrir o link no <strong>Android (Chrome)</strong> ou no <strong>iPhone (Safari)</strong> e tocar em <em>"Adicionar à tela inicial"</em> — ele cria um ícone próprio e abre instantaneamente <strong>sem ocupar memória</strong> do seu aparelho.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SEÇÃO DE OFERTA IRRESISTÍVEL E ANCORAGEM -->
+  <section id="oferta" class="py-16 sm:py-24 relative bg-grid-pattern">
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div class="w-[520px] h-[520px] rounded-full bg-emerald-500/15 blur-[130px]"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 reveal">
+      <div class="offer-border rounded-3xl shadow-[0_32px_95px_rgba(0,0,0,0.9)]">
+        <div class="rounded-[calc(1.5rem-1.5px)] bg-gradient-to-b from-[#082219] to-[#04100c] p-6 sm:p-11 text-center">
+          <!-- Pill de Oferta -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-5">
+            <span>🛡️ Acesso Vitalício • Sem Mensalidades</span>
+          </div>
+
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-3">
+            Comece agora a proteger cada centavo do seu lucro
+          </h2>
+          <p class="text-sm sm:text-base text-emerald-100/80 max-w-xl mx-auto mb-7">
+            Leve o <strong class="text-white">Caixa Blindado &amp; Lucro Real</strong> completo para o seu celular por um valor simbólico de pagamento único.
+          </p>
+
+          <!-- Checklist da Oferta -->
+          <div class="max-w-md mx-auto text-left space-y-2.5 mb-8 bg-brand-dark/75 p-5 rounded-2xl border border-emerald-500/20 text-sm">
+            <div class="flex items-center gap-2.5 text-emerald-50">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Painel Mobile Inteligente (Android &amp; iPhone)</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-emerald-50">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Cálculo de Preço Ideal, Preço Mínimo e Custos Fixos</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-emerald-50">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span>Diagnóstico de Lucro Saudável + Guia de Desconto Seguro</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-emerald-50">
+              <span class="text-amber-300 font-bold">✓</span>
+              <span><strong>Consultor IA 24h</strong> integrado no painel</span>
+            </div>
+            <div class="flex items-center gap-2.5 text-emerald-50">
+              <span class="text-emerald-400 font-bold">✓</span>
+              <span><strong>Pagamento Único de R$ 47,00</strong> — acesso vitalício</span>
+            </div>
+          </div>
+
+          <!-- Ancoragem de Preço -->
+          <div class="mb-7">
+            <p class="text-sm sm:text-base text-emerald-200/75">
+              De <span class="line-through text-red-400 font-semibold">R$ 97,00</span> por apenas:
+            </p>
+            <div class="flex items-baseline justify-center gap-1.5 my-1">
+              <span class="font-display font-bold text-2xl sm:text-3xl text-emerald-300">R$</span>
+              <span class="font-display font-extrabold text-5xl sm:text-7xl text-gradient-gold tracking-tight">47,00</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-emerald-300">
+              Pagamento Único • Sem assinatura ou taxas escondidas
+            </p>
+          </div>
+
+          <!-- Botão CTA Pulsante -->
+          <button
+            type="button"
+            onclick="handleCheckoutClick()"
+            class="w-full sm:w-auto sm:min-w-[390px] anim-cta-glow inline-flex items-center justify-center gap-3 px-8 py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-base sm:text-xl tracking-tight transition-all active:scale-[0.98] cursor-pointer"
+          >
+            <span>QUERO BLINDAR MEU CAIXA AGORA</span>
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+
+          <!-- Métodos de Pagamento Aceitos na Cakto -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-emerald-200/80">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-dark border border-emerald-500/20">⚡ Pix (Liberação Imediata)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-brand-dark border border-emerald-500/20">💳 Cartão de Crédito</span>
+            <span class="px-2.5 py-1 rounded-lg bg-brand-dark border border-emerald-500/20">G Pay</span>
+            <span class="px-2.5 py-1 rounded-lg bg-brand-dark border border-emerald-500/20"> Pay</span>
+          </div>
+
+          <!-- Link discreto para o produtor configurar o checkout -->
+          <div class="mt-3">
+            <button
+              type="button"
+              onclick="openCheckoutConfigModal()"
+              id="checkout-status-badge"
+              class="inline-flex items-center gap-1.5 text-[11px] text-emerald-300/60 hover:text-emerald-200 underline decoration-dotted transition-colors"
+            >
+              ⚙️ Configurar link do checkout Cakto
+            </button>
+          </div>
+
+          <!-- Selo de Garantia Incondicional de 7 Dias -->
+          <div class="mt-8 pt-6 border-t border-emerald-500/20 flex flex-col sm:flex-row items-center gap-4 text-left bg-brand-dark/65 p-4 sm:p-5 rounded-2xl border border-amber-400/25">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-brand-dark font-display font-extrabold text-lg flex flex-col items-center justify-center shrink-0 shadow-gold">
+              <span class="leading-none">7</span>
+              <span class="text-[10px] uppercase tracking-wider leading-none mt-0.5">Dias</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-sm sm:text-base text-white">
+                Garantia Incondicional de 7 Dias — Risco Zero para Você
+              </p>
+              <p class="text-xs text-emerald-100/75 leading-relaxed mt-1">
+                Entre, teste os cálculos no seu celular e converse com o Consultor IA. Se dentro de 7 dias você sentir que não ajudou o seu negócio, basta solicitar o reembolso pela Cakto e devolvemos 100% do seu dinheiro.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ DIDÁTICO EM ACORDEÃO -->
+  <section id="faq" class="py-16 sm:py-24 bg-brand-surface/85 border-t border-emerald-500/15">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12 reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Perguntas Frequentes
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
+          Ficou com alguma dúvida? A gente responde:
+        </h2>
+      </div>
+
+      <div class="space-y-3 reveal" id="faq-container">
+        <!-- Pergunta 1 -->
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Preciso baixar na loja de aplicativos?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Não precisa baixar nada pesado na loja de aplicativos. O <strong>Caixa Blindado &amp; Lucro Real</strong> funciona direto no navegador do seu celular e, com dois toques em <em>"Adicionar à tela inicial"</em>, ele fica salvo na sua tela com ícone próprio como um app leve, sem gastar espaço do seu celular.
+          </div>
+        </div>
+
+        <!-- Pergunta 2 -->
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Funciona em Android e iPhone?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Sim! Funciona perfeitamente tanto em celulares <strong>Android</strong> (pelo Google Chrome) quanto em <strong>iPhone / iOS</strong> (pelo Safari), além de também abrir normalmente em tablets e computadores.
+          </div>
+        </div>
+
+        <!-- Pergunta 3 -->
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Serve para serviços ou só produtos?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Serve para <strong>ambos</strong>! Seja você prestador de serviço, autônomo, técnico, profissional da beleza, confeiteiro(a), lojista ou revendedor, você informa seus custos e despesas e o painel calcula o preço certo, a margem real e o desconto seguro para qualquer atividade.
+          </div>
+        </div>
+
+        <!-- Pergunta 4 -->
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>O pagamento é mensal?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Não! Você paga <strong>apenas R$ 47,00 uma única vez</strong> e garante <strong>acesso vitalício</strong> ao painel. Não existe assinatura nem cobrança mensal recorrente.
+          </div>
+        </div>
+
+        <!-- Pergunta 5 -->
+        <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-white hover:text-emerald-300 transition-colors">
+            <span>Como recebo o acesso após pagar?</span>
+            <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
+            Assim que o pagamento for confirmado pela Cakto (no <strong>Pix</strong> a aprovação leva poucos segundos), o acesso é liberado automaticamente na área de membros da Cakto e enviado para o seu e-mail cadastrado, com o link direto do painel e o passo a passo para salvar na tela inicial do celular.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. RODAPÉ PROFISSIONAL -->
+  <footer class="py-10 bg-brand-dark border-t border-emerald-500/15 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-emerald-500/10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <span class="font-display font-bold text-sm text-white">
+            Caixa Blindado &amp; Lucro Real — Por Alex Coelho
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-emerald-200/80">
+          <a href="https://wa.me/5562994472427" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors">
+            <span>💬 Suporte WhatsApp: +55 62 99447-2427</span>
+          </a>
+          <span>•</span>
+          <span>🔒 Compra 100% Segura via Cakto</span>
+        </div>
+      </div>
+
+      <div class="pt-6 text-[11px] text-emerald-200/55 leading-relaxed space-y-1.5">
+        <p>© 2026 Caixa Blindado &amp; Lucro Real — Desenvolvido por Alex Coelho. Todos os direitos reservados.</p>
+        <p>Aviso: Esta ferramenta auxilia na formação de preços, organização de custos e simulação de margens de lucro. Os resultados financeiros dependem dos valores informados e da gestão de cada negócio.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DE CONFIGURAÇÃO DO CHECKOUT CAKTO (SEM USAR ALERT/PROMPT)
+       ===================================================================== -->
+  <div id="checkout-config-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-brand-surface border border-emerald-400/40 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-lg text-white">
+          Configurar Link de Checkout Cakto
+        </h3>
+        <button type="button" onclick="closeCheckoutConfigModal()" class="p-1.5 rounded-lg text-emerald-300 hover:bg-emerald-900/50">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed mb-4">
+        Cole abaixo o link de checkout do seu produto na Cakto (ex.: <code class="text-amber-300">https://pay.cakto.com.br/...</code>). Assim, todos os botões de compra levarão o cliente direto para o seu pagamento.
+      </p>
+
+      <label for="cakto-url-input" class="block text-xs font-semibold text-emerald-200 mb-1.5">
+        Link de Checkout da Cakto:
+      </label>
+      <input
+        type="url"
+        id="cakto-url-input"
+        placeholder="https://pay.cakto.com.br/seu-codigo"
+        class="w-full px-3.5 py-3 rounded-xl bg-brand-dark border border-emerald-500/35 text-sm text-white placeholder-emerald-500/50 focus:outline-none focus:border-emerald-400 mb-3"
+      />
+
+      <div id="modal-feedback" class="hidden text-xs rounded-xl px-3 py-2 mb-3"></div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 justify-end">
+        <button
+          type="button"
+          onclick="closeCheckoutConfigModal()"
+          class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-emerald-950 text-emerald-200 text-xs font-semibold border border-emerald-500/25"
+        >
+          Fechar
+        </button>
+        <button
+          type="button"
+          onclick="saveCheckoutUrl()"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-brand-dark font-display font-bold text-xs shadow-neon"
+        >
+          Salvar Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPTS: ABAS DO SMARTPHONE, SIMULADOR DE DESCONTO, FAQ, REVEAL E CAKTO
+       ===================================================================== -->
+  <script>
+    // 1. Abas interativas do Mockup de Smartphone
+    const phoneTabsData = {
+      calcular: `
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-xl bg-emerald-100/95 border border-emerald-300">
+            <p class="text-[9px] font-bold uppercase text-emerald-800">Preço Ideal</p>
+            <p class="font-display font-extrabold text-lg text-emerald-950">R$ 43,50</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+            <p class="text-[9px] font-bold uppercase text-slate-500">Preço Mínimo</p>
+            <p class="font-display font-extrabold text-lg text-slate-800">R$ 28,90</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+          <div>
+            <p class="text-[9px] font-semibold text-emerald-700 uppercase">Diagnóstico:</p>
+            <p class="text-xs font-extrabold text-emerald-950">LUCRO SAUDÁVEL</p>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2.5">
+          <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="5"></circle>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#0f766e" stroke-width="5" stroke-dasharray="44 100"></circle>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#eab308" stroke-width="5" stroke-dasharray="23 100" stroke-dashoffset="-44"></circle>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#22c55e" stroke-width="5" stroke-dasharray="33 100" stroke-dashoffset="-67"></circle>
+            </svg>
+            <span class="absolute text-[9px] font-extrabold text-slate-700">100%</span>
+          </div>
+          <div class="flex-1 space-y-1 text-[10px]">
+            <div class="flex justify-between">
+              <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-teal-700"></span>Breakdown</span>
+              <span class="font-bold text-slate-800">R$ 43,50</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Custos Fixos</span>
+              <span class="font-bold text-slate-800">R$ 26,90</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-green-500"></span>Margem Real</span>
+              <span class="font-bold text-emerald-700">R$ 16,60</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50/95 border border-emerald-200 flex items-start gap-2">
+          <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">🔒</span>
+          <div>
+            <p class="text-[10px] font-extrabold text-emerald-950 uppercase">Guia de Desconto Seguro</p>
+            <p class="text-[10px] text-emerald-800 leading-snug">
+              Calcule descontos com segurança para garantir sua margem ideal de lucro.
+            </p>
+          </div>
+        </div>
+      `,
+      custos: `
+        <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+          <p class="text-[10px] font-extrabold uppercase text-slate-700">Rateio de Custos Fixos &amp; Variáveis</p>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+            <span class="text-slate-600">Custo Direto / Insumo</span>
+            <span class="font-bold text-slate-900">R$ 18,40</span>
+          </div>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+            <span class="text-slate-600">Embalagem &amp; Entrega</span>
+            <span class="font-bold text-slate-900">R$ 3,20</span>
+          </div>
+          <div class="flex justify-between text-xs py-1 border-b border-slate-100">
+            <span class="text-slate-600">Taxas Pix / Maquininha</span>
+            <span class="font-bold text-amber-600">R$ 2,10</span>
+          </div>
+          <div class="flex justify-between text-xs py-1">
+            <span class="text-slate-600">Parcela Custos Fixos</span>
+            <span class="font-bold text-slate-900">R$ 3,20</span>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-900">
+          <strong>Custo Total Real: R$ 26,90.</strong> Tudo abaixo disso significa prejuízo direto no seu caixa.
+        </div>
+      `,
+      desconto: `
+        <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+          <p class="text-[10px] font-extrabold uppercase text-slate-700">Teste de Desconto Antes de Ofertar</p>
+          <div class="grid grid-cols-3 gap-1.5 text-center pt-1">
+            <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+              <p class="text-[9px] font-bold text-emerald-700">5% OFF</p>
+              <p class="text-xs font-extrabold text-emerald-950">R$ 41,32</p>
+              <p class="text-[9px] text-emerald-600">Lucro OK ✓</p>
+            </div>
+            <div class="p-2 rounded-lg bg-amber-50 border border-amber-200">
+              <p class="text-[9px] font-bold text-amber-700">12% OFF</p>
+              <p class="text-xs font-extrabold text-amber-950">R$ 38,28</p>
+              <p class="text-[9px] text-amber-700">Alerta ⚠️</p>
+            </div>
+            <div class="p-2 rounded-lg bg-red-50 border border-red-200">
+              <p class="text-[9px] font-bold text-red-700">35% OFF</p>
+              <p class="text-xs font-extrabold text-red-950">R$ 28,27</p>
+              <p class="text-[9px] text-red-600">Prejuízo ✕</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[10px] text-amber-950">
+          <strong>Regra de Ouro:</strong> Nunca dê desconto maior que a margem de segurança calculada no painel.
+        </div>
+      `,
+      ia: `
+        <div class="p-3 rounded-xl bg-gradient-to-br from-[#053827] to-[#0a5239] text-white space-y-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🤖</span>
+            <p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-200">Consultor IA • Orientação</p>
+          </div>
+          <p class="text-[11px] leading-relaxed text-emerald-50">
+            "Seu Preço Ideal é <strong>R$ 43,50</strong> com lucro líquido de <strong>R$ 16,60</strong>. Se o cliente pedir desconto, ofereça um combo de 2 unidades por <strong>R$ 81,90</strong> em vez de cortar sua margem!"
+          </p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200 text-[10px] text-slate-700">
+          ✨ Tire dúvidas sobre metas, combos e reajustes 24h por dia direto no celular.
+        </div>
+      `
+    };
+
+    function switchPhoneTab(tabKey) {
+      const container = document.getElementById('phone-screen-content');
+      if (!container || !phoneTabsData[tabKey]) return;
+      container.innerHTML = phoneTabsData[tabKey];
+
+      ['calcular', 'custos', 'desconto', 'ia'].forEach((key) => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        if (!btn) return;
+        if (key === tabKey) {
+          btn.className = 'py-1.5 px-1 rounded-lg bg-[#0a5239] text-white transition-colors';
+        } else {
+          btn.className = key === 'ia'
+            ? 'py-1.5 px-1 rounded-lg text-emerald-700 hover:bg-emerald-50 transition-colors'
+            : 'py-1.5 px-1 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors';
+        }
+      });
+    }
+
+    // 2. Mini Simulador Interativo: Preço de Venda, Custo e % de Desconto
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function updateDiscountSimulator() {
+      const priceInput = document.getElementById('sim-price');
+      const costInput = document.getElementById('sim-cost');
+      const discountInput = document.getElementById('sim-discount');
+      if (!priceInput || !costInput || !discountInput) return;
+
+      const price = parseFloat(priceInput.value);
+      const cost = parseFloat(costInput.value);
+      const discountPct = parseFloat(discountInput.value);
+
+      document.getElementById('sim-price-val').textContent = formatBRL(price);
+      document.getElementById('sim-cost-val').textContent = formatBRL(cost);
+      document.getElementById('sim-discount-val').textContent = `${discountPct}%`;
+
+      const profitBefore = price - cost;
+      const marginBefore = price > 0 ? (profitBefore / price) * 100 : 0;
+
+      const discountedPrice = price * (1 - discountPct / 100);
+      const profitAfter = discountedPrice - cost;
+      const marginAfter = discountedPrice > 0 ? (profitAfter / discountedPrice) * 100 : 0;
+
+      document.getElementById('sim-profit-before').textContent = formatBRL(profitBefore);
+      document.getElementById('sim-margin-before').textContent = `Margem: ${marginBefore.toFixed(1)}%`;
+
+      document.getElementById('sim-new-price-text').textContent = `Novo preço com ${discountPct}% OFF: ${formatBRL(discountedPrice)}`;
+      document.getElementById('sim-profit-after').textContent = formatBRL(profitAfter);
+      document.getElementById('sim-margin-after').textContent = `Margem: ${marginAfter.toFixed(1)}%`;
+
+      const afterBox = document.getElementById('sim-after-box');
+      const afterTitle = document.getElementById('sim-after-title');
+      const profitAfterEl = document.getElementById('sim-profit-after');
+      const alertBanner = document.getElementById('sim-alert-banner');
+      const alertText = document.getElementById('sim-alert-text');
+
+      if (profitAfter < 0) {
+        afterBox.className = 'p-5 rounded-2xl bg-red-950/45 border border-red-500/50 transition-colors';
+        afterTitle.className = 'text-xs font-bold uppercase tracking-wider text-red-300 mb-1';
+        profitAfterEl.className = 'font-display font-extrabold text-2xl sm:text-3xl text-red-400';
+        alertBanner.className = 'p-4 rounded-2xl bg-red-500/15 border border-red-400/45 flex flex-col sm:flex-row items-center justify-between gap-4';
+        alertText.innerHTML = `🚨 <strong>PERIGO DE PREJUÍZO:</strong> Com <strong>${discountPct}%</strong> de desconto, você <strong>perde ${formatBRL(Math.abs(profitAfter))}</strong> em cada venda! O <strong>Caixa Blindado</strong> bloqueia esse erro antes de você ofertar.`;
+      } else if (profitBefore > 0 && profitAfter < profitBefore * 0.65) {
+        const lostPct = ((profitBefore - profitAfter) / profitBefore) * 100;
+        afterBox.className = 'p-5 rounded-2xl bg-amber-950/35 border border-amber-400/45 transition-colors';
+        afterTitle.className = 'text-xs font-bold uppercase tracking-wider text-amber-300 mb-1';
+        profitAfterEl.className = 'font-display font-extrabold text-2xl sm:text-3xl text-amber-300';
+        alertBanner.className = 'p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex flex-col sm:flex-row items-center justify-between gap-4';
+        alertText.innerHTML = `⚠️ <strong>Atenção:</strong> Um desconto de <strong>${discountPct}%</strong> no preço cortou <strong>${lostPct.toFixed(0)}%</strong> do seu lucro real! Use o <strong>Caixa Blindado</strong> para saber seu limite seguro.`;
+      } else {
+        afterBox.className = 'p-5 rounded-2xl bg-emerald-950/45 border border-emerald-400/45 transition-colors';
+        afterTitle.className = 'text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1';
+        profitAfterEl.className = 'font-display font-extrabold text-2xl sm:text-3xl text-emerald-300';
+        alertBanner.className = 'p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex flex-col sm:flex-row items-center justify-between gap-4';
+        alertText.innerHTML = `✅ <strong>Faixa Controlada:</strong> Nesse cenário ainda sobra <strong>${formatBRL(profitAfter)}</strong>. No painel completo você ainda embute taxas fixas e pede dicas ao <strong>Consultor IA</strong>.`;
+      }
+    }
+
+    // 3. FAQ Acordeão
+    function toggleFaq(buttonEl) {
+      const item = buttonEl.parentElement;
+      const answer = item.querySelector('.faq-answer');
+      const icon = buttonEl.querySelector('.faq-icon');
+      const isHidden = answer.classList.contains('hidden');
+
+      document.querySelectorAll('#faq-container .faq-answer').forEach((el) => el.classList.add('hidden'));
+      document.querySelectorAll('#faq-container .faq-icon').forEach((el) => el.classList.remove('rotate-45'));
+
+      if (isHidden) {
+        answer.classList.remove('hidden');
+        icon.classList.add('rotate-45');
+      }
+    }
+
+    // 4. Animação suave ao rolar a página (IntersectionObserver)
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    // 5. Configuração do Link de Checkout da Cakto
+    const STORAGE_KEY_CAKTO_URL = 'caixa_blindado_cakto_checkout_url';
+
+    function getConfiguredCheckoutUrl() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CAKTO_URL);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return (DEFAULT_CAKTO_CHECKOUT_URL || '').trim();
+    }
+
+    function updateCheckoutStatusBadge() {
+      const badge = document.getElementById('checkout-status-badge');
+      if (!badge) return;
+      const url = getConfiguredCheckoutUrl();
+      badge.textContent = url
+        ? '✓ Checkout Cakto conectado (clique para editar link)'
+        : '⚙️ Configurar link do checkout Cakto';
+    }
+
+    function handleCheckoutClick() {
+      const checkoutUrl = getConfiguredCheckoutUrl();
+      if (checkoutUrl) {
+        window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        openCheckoutConfigModal(true);
+      }
+    }
+
+    function openCheckoutConfigModal(fromCtaClick = false) {
+      const modal = document.getElementById('checkout-config-modal');
+      const input = document.getElementById('cakto-url-input');
+      const feedback = document.getElementById('modal-feedback');
+      if (!modal || !input) return;
+
+      input.value = getConfiguredCheckoutUrl();
+      if (fromCtaClick) {
+        feedback.textContent = 'Cole o link de checkout do seu produto na Cakto para ativar o redirecionamento deste botão.';
+        feedback.className = 'text-xs rounded-xl px-3 py-2 mb-3 bg-amber-500/15 border border-amber-400/30 text-amber-200';
+      } else {
+        feedback.className = 'hidden';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutConfigModal() {
+      const modal = document.getElementById('checkout-config-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCheckoutUrl() {
+      const input = document.getElementById('cakto-url-input');
+      const feedback = document.getElementById('modal-feedback');
+      if (!input || !feedback) return;
+
+      const rawUrl = input.value.trim();
+      if (!rawUrl || (!rawUrl.startsWith('http://') && !rawUrl.startsWith('https://'))) {
+        feedback.textContent = 'Informe um link válido começando com https:// (ex.: https://pay.cakto.com.br/...).';
+        feedback.className = 'text-xs rounded-xl px-3 py-2 mb-3 bg-red-500/15 border border-red-400/30 text-red-200';
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_CAKTO_URL, rawUrl);
+      } catch (e) {}
+
+      updateCheckoutStatusBadge();
+      feedback.textContent = 'Link salvo! Agora todos os botões de compra abrem seu checkout da Cakto.';
+      feedback.className = 'text-xs rounded-xl px-3 py-2 mb-3 bg-emerald-500/15 border border-emerald-400/30 text-emerald-200';
+
+      setTimeout(() => closeCheckoutConfigModal(), 1000);
+    }
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      ['sim-price', 'sim-cost', 'sim-discount'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateDiscountSimulator);
+      });
+      updateDiscountSimulator();
+      updateCheckoutStatusBadge();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
