@@ -929,9 +929,8 @@
           </div>
 
           <!-- Botão CTA Pulsante -->
-          <button
-            type="button"
-            onclick="handleCheckoutClick()"
+          <a
+            href="https://pay.cakto.com.br/343p6p4_1481509"
             class="w-full sm:w-auto sm:min-w-[390px] anim-cta-glow inline-flex items-center justify-center gap-3 px-8 py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-500 hover:brightness-110 text-brand-dark font-display font-extrabold text-base sm:text-xl tracking-tight transition-all active:scale-[0.98] cursor-pointer"
           >
             <span>QUERO BLINDAR MEU CAIXA AGORA</span>
@@ -939,7 +938,7 @@
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
             </svg>
-          </button>
+          </a>
 
           <!-- Métodos de Pagamento Aceitos na Cakto -->
           <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-emerald-200/80">
@@ -1038,7 +1037,7 @@
             <span class="faq-icon text-emerald-400 text-xl font-normal transition-transform duration-200">+</span>
           </button>
           <div class="faq-answer hidden px-5 pb-4 text-sm text-emerald-100/80 leading-relaxed border-t border-emerald-500/10 pt-3">
-            Assim que a Cakto confirma o pagamento (no Pix, em poucos minutos), você recebe um e-mail com o link de acesso ao painel e aos bônus. Guarde esse e-mail: é por ele que você volta ao painel quando quiser.
+            Assim que a Cakto confirma o pagamento (no Pix, em poucos minutos), você recebe um e-mail com o link de acesso ao painel e o acesso à área de membros, onde ficam os bônus para baixar. Guarde esse e-mail: é por ele que você volta ao painel quando quiser.
           </div>
         </div>
         <div class="rounded-2xl bg-brand-card border border-emerald-500/20 overflow-hidden">
@@ -1159,7 +1158,7 @@
         <p class="text-[11px] text-emerald-200/70 line-through">R$ 97,00</p>
         <p class="font-display font-extrabold text-lg text-white">R$ 47,00 <span class="text-[11px] font-semibold text-emerald-300">pagamento único</span></p>
       </div>
-      <a href="https://pay.cakto.com.br/343p6p4_1481509" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-brand-dark font-display font-extrabold text-sm shadow-neon active:scale-95 transition-all">
+      <a href="https://pay.cakto.com.br/343p6p4_1481509" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-brand-dark font-display font-extrabold text-sm shadow-neon active:scale-95 transition-all">
         <span class="whitespace-nowrap">Blindar meu caixa</span>
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
       </a>
@@ -1360,7 +1359,7 @@
     const CHECKOUT_URL = 'https://pay.cakto.com.br/343p6p4_1481509';
 
     function handleCheckoutClick() {
-      window.open(CHECKOUT_URL, '_blank', 'noopener,noreferrer');
+      window.location.href = CHECKOUT_URL;
     }
 
     // 6. Barra de compra fixa no mobile (aparece após o hero)
