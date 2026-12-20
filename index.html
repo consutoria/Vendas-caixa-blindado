@@ -167,6 +167,22 @@
       box-shadow: 0 0 14px rgba(52, 211, 153, 0.8);
     }
   </style>
+  <!-- Meta Pixel: mede visitas e cliques pro checkout pra otimizar os anúncios -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1496030929151241');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', { content_name: 'Caixa Blindado', value: 47.00, currency: 'BRL' });
+    document.addEventListener('click', function (ev) {
+      var link = ev.target.closest && ev.target.closest('a[href*="pay.cakto.com.br"]');
+      if (link && window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'Caixa Blindado', value: 47.00, currency: 'BRL' });
+    });
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1496030929151241&ev=PageView&noscript=1"/></noscript>
 </head>
 <body class="antialiased selection:bg-emerald-400 selection:text-brand-dark">
 
